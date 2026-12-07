@@ -161,6 +161,18 @@
   margin-bottom: 24px;
 }
 
+.ad-panel__title:has(+ .ad-panel__subtitle) {
+  margin-bottom: 8px;
+}
+
+.ad-panel__subtitle {
+  font-style: italic;
+  font-size: 0.95rem;
+  text-align: center;
+  color: var(--color-cream-warm);
+  margin-bottom: 24px;
+}
+
 .ad-group + .ad-group {
   margin-top: 40px;
 }

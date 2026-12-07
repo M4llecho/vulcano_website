@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import './AfterDinner.css'
 
@@ -23,6 +23,24 @@ const menu = [
           { name: 'Guadalupe', price: 14, desc: 'Mezcal, lime, vanilla, cranberry, lavender' },
           { name: 'Santorini', price: 14, desc: 'Mezcal, vermouth, campari, coffee' },
           { name: 'Portorico', price: 14, desc: 'Cachaca, lime, passion fruit, pineapple, cloves' },
+          { name: 'Cocktail classici', price: 12, desc: 'I grandi classici della miscelazione, preparati su richiesta' }
+        ]
+      }
+    ],
+    // Mostrati al posto di "groups" nella fascia notturna (vedi isLateNight)
+    lateNightGroups: [
+      {
+        items: [
+          { name: 'Negroni', price: 12, desc: 'Gin, campari, vermouth rosso' },
+          { name: 'Americano', price: 12, desc: 'Campari, vermouth rosso, soda' },
+          { name: 'Gin Tonic', price: 12, desc: 'Gin, tonic water' },
+          { name: 'Moscow Mule', price: 12, desc: 'Vodka, lime, ginger beer' },
+          { name: 'Mojito', price: 12, desc: 'Cuban rum, lime, mint, sugar, soda' },
+          { name: 'Daiquiri', price: 12, desc: 'Cuban rum, lime, sugar' },
+          { name: 'Margarita', price: 12, desc: 'Tequila, triple sec, lime' },
+          { name: 'Whiskey Sour', price: 12, desc: 'Bourbon, lemon, sugar' },
+          { name: 'Old Fashioned', price: 12, desc: 'Bourbon, sugar, angostura' },
+          { name: 'Pornstar Martini', price: 12, desc: 'Vodka, passion fruit, vanilla, lime, prosecco' },
           { name: 'Cocktail classici', price: 12, desc: 'I grandi classici della miscelazione, preparati su richiesta' }
         ]
       }
@@ -56,9 +74,8 @@ const menu = [
       {
         items: [
           { name: 'Chips di patate', price: 6 },
-          { name: 'Degustazione di fritti', price: 10 },
+          { name: 'Frittini', price: 15 },
           { name: 'Dolci', price: 10 },
-          { name: 'Tagliata di frutta', price: 10 },
           { name: 'Olive e taralli', price: 5 }
         ]
       }
@@ -67,6 +84,7 @@ const menu = [
   {
     id: 'vodka',
     label: 'Vodka',
+    note: 'Servito liscio, accompagnato da tonica o lemon.',
     groups: [
       {
         items: [
@@ -85,6 +103,7 @@ const menu = [
   {
     id: 'gin',
     label: 'Gin',
+    note: 'Servito liscio, accompagnato da tonica o lemon.',
     groups: [
       {
         items: [
@@ -313,6 +332,38 @@ const menu = [
   }
 ]
 
+// Fascia notturna: venerdì e sabato notte dalle 00:30 alle 03:00 (ora italiana),
+// cioè sabato e domenica mattina. In questa fascia la tab Cocktails mostra solo i classici.
+// Solo in sviluppo (npm run dev) si può forzare con ?notte=1 / ?notte=0;
+// in produzione conta esclusivamente l'orario.
+function isLateNight(now = new Date()) {
+  if (import.meta.env.DEV) {
+    const notte = new URLSearchParams(window.location.search).get('notte')
+    if (notte === '1') return true
+    if (notte === '0') return false
+  }
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Rome',
+      weekday: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23'
+    }).formatToParts(now).map((p) => [p.type, p.value])
+  )
+  const minutes = Number(parts.hour) * 60 + Number(parts.minute)
+  return (parts.weekday === 'Sat' || parts.weekday === 'Sun') && minutes >= 30 && minutes < 180
+}
+
+function useLateNight() {
+  const [lateNight, setLateNight] = useState(() => isLateNight())
+  useEffect(() => {
+    const id = setInterval(() => setLateNight(isLateNight()), 60 * 1000)
+    return () => clearInterval(id)
+  }, [])
+  return lateNight
+}
+
 function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
@@ -335,6 +386,7 @@ export default function AfterDinner() {
   const tabsRef = useRef([])
   const stripRef = useRef(null)
   const anchorRef = useRef(null)
+  const lateNight = useLateNight()
 
   function selectTab(index, focus = false) {
     setActive(index)
@@ -363,6 +415,7 @@ export default function AfterDinner() {
   }
 
   const category = menu[active]
+  const groups = lateNight && category.lateNightGroups ? category.lateNightGroups : category.groups
 
   return (
     <div className="afterdinner-page">
@@ -415,7 +468,8 @@ export default function AfterDinner() {
         tabIndex={0}
       >
         <h2 className="ad-panel__title">{category.label}</h2>
-        {category.groups.map((group, gi) => (
+        {category.note && <p className="ad-panel__subtitle">{category.note}</p>}
+        {groups.map((group, gi) => (
           <div className="ad-group" key={group.title || gi}>
             {group.title && <h3 className="ad-group__title">{group.title}</h3>}
             <ul className="ad-list">
