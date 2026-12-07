@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import SectionLink from './SectionLink'
 import './EveningBand.css'
 
 // Una fascia della serata in home: orario, titolo + testo + pulsante, illustrazione.
@@ -28,7 +29,7 @@ export default function EveningBand({
           <h2 id={`${id}-title`} className="band__title">{title}</h2>
           <p className="band__text">{children}</p>
           {isAnchor ? (
-            <a href={ctaTo} className="band__cta">{cta}</a>
+            <SectionLink to={ctaTo} className="band__cta">{cta}</SectionLink>
           ) : (
             <Link to={ctaTo} className="band__cta">{cta}</Link>
           )}

@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async'
 import MenuSection from './food/MenuSection'
 import { MENU_FONTS } from './food/menuFonts'
+import SectionLink from './SectionLink'
 import { DRINK_MENU, MINIMUM_SPEND_NOTE } from '../data/drink-list'
 import { ILLUSTRAZIONI } from '../data/illustrazioni'
 import './food/MenuPage.css'
@@ -67,7 +68,7 @@ export default function Cocktails() {
           <ul>
             {sections.map(({ id, title }) => (
               <li key={id}>
-                <a href={`#${id}`}>{title}</a>
+                <SectionLink to={`#${id}`}>{title}</SectionLink>
               </li>
             ))}
           </ul>

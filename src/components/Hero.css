@@ -76,9 +76,12 @@
   letter-spacing: 0.08em;
 }
 
+/* Su telefono il video riempie tutto lo schermo all'apertura.
+   svh = altezza con la barra di Safari visibile: niente salti allo scroll. */
 @media (max-width: 720px) {
   .hero {
-    min-height: 600px;
+    min-height: 100vh;
+    min-height: 100svh;
   }
 
   .hero__content {

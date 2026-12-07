@@ -4,13 +4,6 @@
   overflow-x: clip;
 }
 
-/* Smooth Scrolling Enhancement */
-@supports (scroll-behavior: smooth) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
 /* Selection Color */
 ::selection {
   background: var(--color-magma);

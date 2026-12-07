@@ -1,4 +1,5 @@
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import SectionLink from './SectionLink'
 import './SiteHeader.css'
 
 const LINKS = [
@@ -42,9 +43,9 @@ export default function SiteHeader() {
             {label}
           </NavLink>
         ))}
-        <Link to="/#prenota" className="site-header__cta">
+        <SectionLink to="/#prenota" className="site-header__cta">
           Prenota
-        </Link>
+        </SectionLink>
       </nav>
     </header>
   )

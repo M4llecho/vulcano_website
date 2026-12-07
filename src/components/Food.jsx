@@ -4,6 +4,7 @@ import AllergenLegend from './food/AllergenLegend'
 import menu from '../data/menu-cena.json'
 import { ILLUSTRAZIONI } from '../data/illustrazioni'
 import { MENU_FONTS } from './food/menuFonts'
+import SectionLink from './SectionLink'
 import './food/MenuPage.css'
 
 const PDF_URL = '/menu/Menu_Vulcano_La_Cena.pdf'
@@ -85,7 +86,7 @@ export default function Food() {
           <ul>
             {sections.map(({ id, title }) => (
               <li key={id}>
-                <a href={`#${id}`}>{title}</a>
+                <SectionLink to={`#${id}`}>{title}</SectionLink>
               </li>
             ))}
           </ul>

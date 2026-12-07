@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import SectionLink from './SectionLink'
 import './Hero.css'
 
 // TODO: passare a /video/vulcano-hero.mp4 (compresso) e /video/hero-poster.webp
@@ -66,9 +67,9 @@ export default function Hero() {
           <span className="hero__tagline" aria-hidden="true">Dinner to Club</span>
         </h1>
         <h2 className="visually-hidden">Cucina con pizza, Cocktail Bar, Terrace and Events</h2>
-        <a href="#prenota" className="pill pill--lava hero__cta">
+        <SectionLink to="#prenota" className="pill pill--lava hero__cta">
           Prenota l'esperienza
-        </a>
+        </SectionLink>
       </div>
     </section>
   )
