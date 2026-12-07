@@ -10,8 +10,8 @@ const POSTER_SRC = undefined
 export default function Hero() {
   const videoRef = useRef(null)
 
-  // Il video parte solo se l'utente non ha chiesto di ridurre il movimento;
-  // altrimenti resta il poster.
+  // autoPlay come nel vecchio hero (il più affidabile su iPhone); se l'utente
+  // ha chiesto di ridurre il movimento il video viene fermato.
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
@@ -36,10 +36,11 @@ export default function Hero() {
       <video
         ref={videoRef}
         className="hero__video"
+        autoPlay
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="auto"
         poster={POSTER_SRC}
         aria-hidden="true"
       >

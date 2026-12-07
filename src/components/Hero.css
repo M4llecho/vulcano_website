@@ -1,6 +1,11 @@
+/* Dimensioni riprese dal vecchio hero, che si adattava bene a tutti gli
+   schermi: alto quanto lo schermo (100vh = su iPhone l'altezza con la barra
+   di Safari ridotta, così sotto non spunta mai la sezione successiva). */
 .hero {
   position: relative;
-  min-height: 720px;
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -76,9 +81,8 @@
   letter-spacing: 0.08em;
 }
 
-/* Su telefono il video riempie tutto lo schermo all'apertura.
-   svh = altezza con la barra di Safari visibile: niente salti allo scroll. */
-@media (max-width: 720px) {
+/* Come nel vecchio hero: su telefono niente minimo fisso di 700px */
+@media (max-width: 768px) {
   .hero {
     min-height: 100vh;
     min-height: 100svh;

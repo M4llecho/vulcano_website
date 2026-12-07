@@ -20,8 +20,17 @@ const savedPositions = (() => {
   }
 })()
 
+// Lo scroll lo gestiamo noi (ScrollManager): il ripristino automatico del
+// browser va spento subito, prima del primo render, altrimenti ricaricando
+// la pagina il browser la riporta a metà invece che sul video.
+if ('scrollRestoration' in window.history) {
+  window.history.scrollRestoration = 'manual'
+}
+
 // Chiave della voce di cronologia attualmente mostrata
 let activeKey = null
+let initialKey = null
+let hasNavigated = false
 
 // Scroll tra le pagine come in un'app:
 // - pagina nuova (link): in cima, o alla sezione se l'URL ha un hash (/#prenota)
@@ -29,12 +38,6 @@ let activeKey = null
 function ScrollManager() {
   const location = useLocation()
   const navigationType = useNavigationType()
-
-  useEffect(() => {
-    if ('scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual'
-    }
-  }, [])
 
   // Salva la posizione della pagina corrente mentre si scorre. Gli eventi di
   // scroll che arrivano dopo il cambio pagina (es. il "torna in cima" della
@@ -65,7 +68,12 @@ function ScrollManager() {
 
   useLayoutEffect(() => {
     activeKey = location.key
-    if (navigationType === 'POP' && savedPositions.has(location.key)) {
+    // Al caricamento React Router segnala 'POP' anche se non si sta tornando
+    // indietro: si ripristina solo dopo almeno un cambio pagina in questa
+    // visita, altrimenti si parte dall'alto (o dalla sezione dell'hash).
+    if (initialKey === null) initialKey = location.key
+    if (location.key !== initialKey) hasNavigated = true
+    if (hasNavigated && navigationType === 'POP' && savedPositions.has(location.key)) {
       window.scrollTo(0, savedPositions.get(location.key))
       return
     }
