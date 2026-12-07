@@ -54,8 +54,9 @@
   padding: 0;
 }
 
-/* Niente scroll-behavior: smooth globale: renderebbe animati anche i ritorni
-   indietro. Lo scroll animato c'è solo sui link di sezione (SectionLink). */
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   font-family: var(--font-body);

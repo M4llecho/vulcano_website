@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 // Se la sezione è nella pagina corrente scorre lì SENZA aggiungere voci alla
 // cronologia: così lo swipe indietro su iPhone porta alla pagina precedente,
 // non alla sezione precedente. Se è in un'altra pagina è un normale cambio
-// pagina (ci pensa ScrollManager in App.jsx).
+// pagina (ci pensa ScrollToTop in App.jsx).
 export function scrollToSection(id) {
   const el = document.getElementById(id)
   if (!el) return false
