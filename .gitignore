@@ -123,3 +123,6 @@ dist
 
 # Markdown files
 *.md
+
+# Output del Playwright MCP (screenshot, snapshot)
+.playwright-mcp/

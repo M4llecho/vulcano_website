@@ -1,0 +1,34 @@
+// Dati di contatto e orari: unica fonte per header, footer, sezione Prenota,
+// /info e JSON-LD. Per cambiare gli orari basta modificare HOURS.
+
+export const ADDRESS = {
+  street: 'Via Flaminia, 479',
+  postalCode: '00191',
+  city: 'Roma',
+  mapsUrl: 'https://maps.google.com/?q=Via+Flaminia+479+Roma',
+}
+
+export const PHONES = [
+  { label: '+39 351 407 2720', tel: '+393514072720' },
+  { label: '+39 06 841 6419', tel: '+39068416419' },
+]
+
+const WHATSAPP_NUMBER = '393514072720'
+const WHATSAPP_MESSAGE = 'Ciao! Vorrei prenotare un tavolo da Vulcano.'
+export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
+
+export const SOCIAL = {
+  instagram: 'https://instagram.com/vulcanopontemilvio/',
+  facebook: 'https://www.facebook.com/VulcanoPonteMilvio/',
+}
+
+// days: giorni schema.org per il JSON-LD; opens/closes null = chiuso
+export const HOURS = [
+  { label: 'Lunedì', days: ['Monday'], opens: null, closes: null },
+  { label: 'Mar - Gio', days: ['Tuesday', 'Wednesday', 'Thursday'], opens: '18:30', closes: '02:00' },
+  { label: 'Ven - Sab', days: ['Friday', 'Saturday'], opens: '18:30', closes: '02:30' },
+  { label: 'Domenica', days: ['Sunday'], opens: '18:30', closes: '02:00' },
+]
+
+export const formatHours = ({ opens, closes }) =>
+  opens ? `${opens} - ${closes}` : 'Chiuso'

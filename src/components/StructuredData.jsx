@@ -1,5 +1,5 @@
-
 import { Helmet } from 'react-helmet-async';
+import { ADDRESS, HOURS, PHONES } from '../data/site';
 
 export default function StructuredData() {
     const structuredData = {
@@ -12,9 +12,9 @@ export default function StructuredData() {
         "description": "Vulcano - Cucina con pizza, Cocktail Bar, Terrazza & Eventi a Ponte Milvio, Roma.",
         "address": {
             "@type": "PostalAddress",
-            "streetAddress": "Via Flaminia, 479",
-            "addressLocality": "Roma",
-            "postalCode": "00191",
+            "streetAddress": ADDRESS.street,
+            "addressLocality": ADDRESS.city,
+            "postalCode": ADDRESS.postalCode,
             "addressCountry": "IT"
         },
         "geo": {
@@ -23,24 +23,17 @@ export default function StructuredData() {
             "longitude": 12.4673
         },
         "url": "https://www.vulcanopontemilvio.com",
-        "telephone": "+393514072720",
+        "telephone": PHONES[0].tel,
         "servesCuisine": "Mediterranean",
         "priceRange": "$$",
-        "openingHoursSpecification": [
-            {
+        "openingHoursSpecification": HOURS
+            .filter((h) => h.opens)
+            .map((h) => ({
                 "@type": "OpeningHoursSpecification",
-                "dayOfWeek": [
-                    "Tuesday",
-                    "Wednesday",
-                    "Thursday",
-                    "Friday",
-                    "Saturday",
-                    "Sunday"
-                ],
-                "opens": "18:00",
-                "closes": "02:00"
-            }
-        ]
+                "dayOfWeek": h.days,
+                "opens": h.opens,
+                "closes": h.closes
+            }))
     };
 
     return (

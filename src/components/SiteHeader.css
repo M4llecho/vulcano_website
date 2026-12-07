@@ -1,0 +1,143 @@
+.site-header {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 20px var(--page-gutter);
+  font-family: var(--font-body);
+}
+
+.site-header__logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  justify-content: center;
+}
+
+.site-header__logo img {
+  height: auto;
+}
+
+.site-header__logo img:first-child {
+  width: 24px;
+}
+
+.site-header__wordmark {
+  width: 72px;
+}
+
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.site-header__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  text-underline-offset: 6px;
+  transition: opacity 0.2s ease;
+}
+
+.site-header__link:hover {
+  opacity: 0.75;
+}
+
+.site-header__link.active {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.site-header__cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.site-header__cta:hover {
+  opacity: 0.85;
+}
+
+/* Home: sopra il video */
+.site-header--overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  color: var(--crema);
+}
+
+.site-header--overlay .site-header__cta {
+  border-color: rgba(251, 238, 217, 0.6);
+}
+
+/* Altre pagine del sito (fondo nero) */
+.site-header--dark {
+  background: var(--notte);
+  color: var(--crema);
+  border-bottom: 1px solid rgba(251, 238, 217, 0.08);
+}
+
+.site-header--dark .site-header__cta {
+  border-color: rgba(251, 238, 217, 0.6);
+}
+
+/* /events: fondo crema, font e colori del sito */
+.site-header--cream {
+  background: var(--crema);
+  color: var(--inchiostro);
+  border-bottom: 1px solid rgba(38, 34, 29, 0.14);
+}
+
+/* /food: fondo carta, Prenota bordeaux */
+.site-header--light {
+  background: var(--carta);
+  color: var(--inchiostro);
+  border-bottom: 1px solid #E0D8CA;
+}
+
+.site-header--light .site-header__link.active {
+  text-decoration-color: var(--bordeaux);
+}
+
+.site-header--light .site-header__cta {
+  background: var(--bordeaux);
+  border-color: var(--bordeaux);
+  color: var(--carta);
+}
+
+.site-header--light a:focus-visible {
+  outline-color: var(--bordeaux);
+}
+
+@media (max-width: 720px) {
+  .site-header {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .site-header__nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0 12px;
+  }
+
+  .site-header__cta {
+    padding: 0 16px;
+  }
+}

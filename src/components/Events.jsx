@@ -1,138 +1,94 @@
 import { Helmet } from 'react-helmet-async'
-import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { FORMULE, EVENTS_WHATSAPP_URL } from '../data/formule-eventi'
 import './Events.css'
 
-export default function Events() {
-    useEffect(() => {
-        window.scrollTo(0, 0)
-    }, [])
+const META_TITLE = 'Le formule di Vulcano: La Location per le tue Serate Speciali'
+const META_DESCRIPTION =
+    'Compleanni, lauree o cene aziendali? Scopri le nostre formule dedicate con drink list esclusiva e DJ set. Rendi unica la tua festa a Ponte Milvio.'
 
-    const handleWhatsAppClick = () => {
-        window.open('https://wa.me/393514072720?text=Ciao, vorrei organizzare un evento presso Vulcano.', '_blank')
-    }
+// Spazio indivisibile attorno ai numeri: "ogni 4", "2 Cocktail" non si
+// spezzano mai su due righe.
+const NBSP = ' '
+const glueNumbers = (text) =>
+    text.replace(/ (\d+)\b/g, `${NBSP}$1`).replace(/\b(\d+) /g, `$1${NBSP}`)
 
+function FormulaGroup({ id, title, items }) {
     return (
-        <section className="events">
+        <section className="events__group" aria-labelledby={`${id}-title`}>
+            <h2 id={`${id}-title`} className="events__group-title">{title}</h2>
+            <ul className="events__list">
+                {items.map(({ includes, price }) => (
+                    <li key={includes.join('|')} className="events__formula">
+                        <ul className="events__includes">
+                            {includes.map((voce) => (
+                                <li key={voce}>{glueNumbers(voce)}</li>
+                            ))}
+                        </ul>
+                        <p className="events__price">
+                            {price}€ <span>a persona</span>
+                        </p>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    )
+}
+
+export default function Events() {
+    return (
+        <div className="events">
             <Helmet>
-                <title>Le formule di Vulcano: La Location per le tue Serate Speciali</title>
-                <meta
-                    name="description"
-                    content="Compleanni, lauree o cene aziendali? Scopri le nostre formule dedicate con drink list esclusiva e DJ set. Rendi unica la tua festa a Ponte Milvio."
-                />
+                <title>{META_TITLE}</title>
+                <meta name="description" content={META_DESCRIPTION} />
                 <link rel="canonical" href="https://www.vulcanopontemilvio.com/events" />
 
                 {/* Open Graph / Facebook */}
                 <meta property="og:type" content="website" />
                 <meta property="og:url" content="https://www.vulcanopontemilvio.com/events" />
-                <meta property="og:title" content="Le formule di Vulcano: La Location per le tue Serate Speciali" />
-                <meta property="og:description" content="Compleanni, lauree o cene aziendali? Scopri le nostre formule dedicate con drink list esclusiva e DJ set. Rendi unica la tua festa a Ponte Milvio." />
+                <meta property="og:title" content={META_TITLE} />
+                <meta property="og:description" content={META_DESCRIPTION} />
                 <meta property="og:image" content="https://www.vulcanopontemilvio.com/logo_vulcano.png" />
 
                 {/* Twitter */}
                 <meta property="twitter:card" content="summary_large_image" />
                 <meta property="twitter:url" content="https://www.vulcanopontemilvio.com/events" />
-                <meta property="twitter:title" content="Le formule di Vulcano: La Location per le tue Serate Speciali" />
-                <meta property="twitter:description" content="Compleanni, lauree o cene aziendali? Scopri le nostre formule dedicate con drink list esclusiva e DJ set. Rendi unica la tua festa a Ponte Milvio." />
+                <meta property="twitter:title" content={META_TITLE} />
+                <meta property="twitter:description" content={META_DESCRIPTION} />
                 <meta property="twitter:image" content="https://www.vulcanopontemilvio.com/logo_vulcano.png" />
             </Helmet>
-            <div className="container">
-                <div className="events__content">
-                    <Link to="/" className="events__back">
-                        Torna alla Home
-                    </Link>
-                    <header className="events__header">
-                        <h1 className="events__title">Formule Evento</h1>
-                        <p className="events__subtitle">
-                            Scegli la formula perfetta per il tuo evento, oppure contattaci per organizzare al meglio il tuo evento privato come lauree e compleanni: ogni dettaglio è pensato per offrirti una serata indimenticabile.
-                            <br /><br />
-                            <strong>Le formule sono applicabili solo per tavoli da 8+ persone.</strong>
-                        </p>
-                    </header>
 
-                    <div className="events__section">
-                        <h2 className="events__section-title">Apericena</h2>
-                        <div className="events__formulas-grid">
-                            <div className="events__formula-card">
-                                <ul className="events__formula-list">
-                                    <li>Cocktail classico o calice di vino</li>
-                                    <li>Frittini misti</li>
-                                    <li>Degustazione di pizza</li>
-                                </ul>
-                                <span className="events__formula-price">20 <small>a persona</small></span>
-                            </div>
-                            <div className="events__formula-card">
-                                <ul className="events__formula-list">
-                                    <li>Cocktail classico o calice di vino</li>
-                                    <li>Tagliere misto</li>
-                                    <li>Degustazione di pizza</li>
-                                </ul>
-                                <span className="events__formula-price">25 <small>a persona</small></span>
-                            </div>
-                        </div>
-                    </div>
+            <div className="events__inner">
+                <header className="events__intro">
+                    <h1 className="events__title">Formule Evento</h1>
+                    <p className="events__lead">
+                        Scegli la formula perfetta per il tuo evento, oppure contattaci per organizzare al meglio il tuo evento privato come lauree e compleanni: ogni dettaglio è pensato per offrirti una serata indimenticabile.
+                    </p>
+                    <p className="events__condition">
+                        Le formule sono applicabili solo per tavoli{NBSP}da{NBSP}8+{NBSP}persone.
+                    </p>
+                </header>
 
-                    <div className="events__section">
-                        <h2 className="events__section-title">Dopocena</h2>
-                        <div className="events__formulas-grid events__formulas-grid--dopocena">
-                            <div className="events__formula-card">
-                                <ul className="events__formula-list">
-                                    <li>Cocktail classico o bottiglia di vino ogni 4</li>
-                                    <li>Chips di patate</li>
-                                    <li>Servizio torta</li>
-                                </ul>
-                                <span className="events__formula-price">20 <small>a persona</small></span>
-                            </div>
-                            <div className="events__formula-card">
-                                <ul className="events__formula-list">
-                                    <li>Cocktail classico o bottiglia di vino ogni 4</li>
-                                    <li>Servizio torta</li>
-                                    <li>Bollicine</li>
-                                </ul>
-                                <span className="events__formula-price">20 <small>a persona</small></span>
-                            </div>
-                            <div className="events__formula-card">
-                                <ul className="events__formula-list">
-                                    <li>2 Cocktail classici</li>
-                                    <li>Servizio torta</li>
-                                </ul>
-                                <span className="events__formula-price">25 <small>a persona</small></span>
-                            </div>
-                            <div className="events__formula-card">
-                                <ul className="events__formula-list">
-                                    <li>Cocktail classico o bottiglia di vino ogni 4</li>
-                                    <li>Frittini misti</li>
-                                    <li>Bollicine</li>
-                                    <li>Servizio torta</li>
-                                </ul>
-                                <span className="events__formula-price">28 <small>a persona</small></span>
-                            </div>
-                            <div className="events__formula-card">
-                                <ul className="events__formula-list">
-                                    <li>2 Signature Cocktail</li>
-                                    <li>Chips</li>
-                                    <li>Servizio torta</li>
-                                </ul>
-                                <span className="events__formula-price">28 <small>a persona</small></span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="events__card events__card--wide">
-                        <h2 className="events__card-title">Eventi Privati</h2>
-                        <p className="events__private-text">
-                            Per eventi in esclusiva, con la possibilità di riservare l'intera location o sale dedicate, e per cene private, offriamo la massima flessibilità. Contattateci per concordare menu personalizzati su misura, studiati per soddisfare ogni esigenza specifica e garantire un'esperienza indimenticabile.
-                        </p>
-                    </div>
-
-                    <div className="events__cta">
-                        <button className="btn btn--primary" onClick={handleWhatsAppClick}>
-                            Prenota il tuo Evento
-                        </button>
-                    </div>
-
+                <div className="events__groups">
+                    {FORMULE.map((gruppo) => (
+                        <FormulaGroup key={gruppo.id} {...gruppo} />
+                    ))}
                 </div>
+
+                <section className="events__private" aria-labelledby="privati-title">
+                    <h2 id="privati-title" className="events__group-title">Eventi Privati</h2>
+                    <p>
+                        Per eventi in esclusiva, con la possibilità di riservare l'intera location o sale dedicate, e per cene private, offriamo la massima flessibilità. Contattateci per concordare menu personalizzati su misura, studiati per soddisfare ogni esigenza specifica e garantire un'esperienza indimenticabile.
+                    </p>
+                    <a
+                        href={EVENTS_WHATSAPP_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="pill pill--lava"
+                    >
+                        Prenota il tuo evento
+                    </a>
+                </section>
             </div>
-        </section>
+        </div>
     )
 }

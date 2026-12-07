@@ -1,0 +1,88 @@
+{
+  "columns": {
+    "left": [
+      {
+        "id": "antipasti",
+        "title": "Antipasti",
+        "items": [
+          { "name": "Tuna Tartare", "desc": "stracciatella, datterino, olive e basilico", "price": "18", "allergens": ["pesce", "latte"] },
+          { "name": "Bruschetta mediterranea", "desc": "datterini, stracciatella e alici", "price": "8", "allergens": ["glutine", "latte", "pesce"] },
+          { "name": "Melanzana", "desc": "parmigiana e ristretto di datterino", "price": "10", "allergens": ["latte"] },
+          { "name": "Frittini", "desc": "da condividere", "price": "15", "allergens": ["glutine", "latte", "uova"] },
+          { "name": "Beef Sando", "desc": "pane tostato, tartare di manzo e mayo al limone", "price": "14", "allergens": ["glutine", "uova", "senape"] },
+          { "name": "Bellota", "desc": "pata negra con pan y tomate", "price": "28", "allergens": ["glutine"] }
+        ]
+      },
+      {
+        "id": "primi",
+        "title": "Primi",
+        "items": [
+          { "name": "Tagliolini al tartufo", "price": "20", "allergens": ["glutine", "uova", "latte"] },
+          { "name": "Raviolo Cacio e Pepe", "desc": "tartare di gambero rosso e carciofi", "price": "20", "allergens": ["glutine", "uova", "latte", "crostacei"] },
+          { "name": "Agnolotto di Carne", "desc": "burro e salvia", "price": "17", "allergens": ["glutine", "uova", "latte"] },
+          { "name": "Amatriciana", "desc": "pacchero", "price": "15", "allergens": ["glutine", "latte"] },
+          { "name": "Carbonara", "desc": "pacchero", "price": "15", "allergens": ["glutine", "uova", "latte"] }
+        ]
+      },
+      { "illustration": "cameriere" },
+      {
+        "id": "secondi",
+        "title": "Secondi",
+        "items": [
+          { "name": "Tataki di tonno", "desc": "in crosta di sesamo con verdurine wok", "price": "19", "allergens": ["pesce", "sesamo"] },
+          { "name": "Tagliata di manzo", "desc": "con patate fritte", "price": "24", "allergens": [] },
+          { "name": "Straccetti di manzo", "desc": "rucola e datterini", "price": "18", "allergens": [] },
+          { "name": "Pollo teriyaki", "desc": "con cicorietta ripassata", "price": "16", "allergens": ["soia", "glutine"] },
+          { "name": "Polpo rosticciato", "desc": "patata viola, mayo al lime e lamponi", "price": "24", "allergens": ["molluschi"] }
+        ]
+      },
+      { "illustration": "leone" }
+    ],
+    "right": [
+      {
+        "id": "pinse",
+        "title": "Pinse",
+        "items": [
+          { "name": "Margherita", "price": "12", "allergens": ["glutine", "latte"] },
+          { "name": "Orto", "desc": "fiordilatte e verdure di stagione", "price": "15", "allergens": ["glutine", "latte"] },
+          { "name": "Fiordicotto", "desc": "fiordilatte, fiori di zucca e prosciutto cotto", "price": "14", "allergens": ["glutine", "latte"] },
+          { "name": "Crudo", "desc": "fiordilatte, rughetta, prosciutto crudo e pomodori secchi", "price": "16", "allergens": ["glutine", "latte"] },
+          { "name": "Marinara", "desc": "pomodoro, burrata e alici", "price": "15", "allergens": ["glutine", "latte", "pesce"] },
+          { "name": "Diavola", "desc": "pomodoro, fiordilatte e salame piccante", "price": "15", "allergens": ["glutine", "latte"] },
+          { "name": "Wurstel", "desc": "fiordilatte, wurstel e patatine", "price": "14", "allergens": ["glutine", "latte"] }
+        ]
+      },
+      {
+        "id": "contorni",
+        "title": "Contorni",
+        "flatPrice": "6",
+        "items": [
+          { "name": "Cicoria", "desc": "ripassata", "allergens": [] },
+          { "name": "Verdurine wok", "allergens": [] },
+          { "name": "Patate fritte", "allergens": [] }
+        ]
+      },
+      {
+        "id": "dolci",
+        "title": "Dolci",
+        "flatPrice": "8",
+        "items": [
+          { "name": "Tiramisù", "allergens": ["glutine", "uova", "latte"] },
+          { "name": "Sbriciolata", "desc": "con crema pasticciera", "allergens": ["glutine", "uova", "latte"] },
+          { "name": "Cheesecake del giorno", "allergens": ["glutine", "latte", "uova"] }
+        ]
+      },
+      {
+        "id": "bevande",
+        "title": "Bevande",
+        "items": [
+          { "name": "Acqua microfiltrata", "price": "3", "allergens": [] },
+          { "name": "Soft drink", "price": "4", "allergens": [] },
+          { "name": "Vino al calice", "price": "8", "allergens": ["solfiti"] },
+          { "name": "Birra", "price": "6", "allergens": ["glutine"] }
+        ]
+      },
+      { "illustration": "carrello" }
+    ]
+  }
+}

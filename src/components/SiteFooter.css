@@ -1,0 +1,145 @@
+.site-footer {
+  background: var(--notte);
+  color: #A3937F; /* ≥ 4.5:1 sul nero */
+  font-family: var(--font-body);
+  font-size: 13px;
+  border-top: 1px solid #2E2622;
+}
+
+.site-footer__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px var(--page-gutter) 44px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    'brand hours social'
+    'address hours copy';
+  align-items: center;
+  gap: 16px 40px;
+}
+
+.site-footer__brand {
+  grid-area: brand;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+}
+
+.site-footer__logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  opacity: 0.85;
+}
+
+.site-footer__logo img {
+  height: auto;
+}
+
+.site-footer__tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  letter-spacing: 0.12em;
+}
+
+/* Indirizzo (link a Google Maps) e telefoni */
+.site-footer__contacts {
+  grid-area: address;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.site-footer__contacts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  transition: color 0.2s ease;
+}
+
+.site-footer__contacts a:hover {
+  color: var(--crema);
+}
+
+.site-footer__contacts > a {
+  text-decoration: underline;
+  text-decoration-color: rgba(163, 147, 127, 0.4);
+  text-underline-offset: 4px;
+}
+
+.site-footer__phones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
+.site-footer__hours {
+  grid-area: hours;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: center;
+  gap: 4px 28px;
+}
+
+.site-footer__hours span {
+  font-family: var(--font-headline);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: var(--crema);
+  opacity: 0.8;
+  margin-right: 4px;
+}
+
+.site-footer__social {
+  grid-area: social;
+  justify-self: end;
+  display: flex;
+  gap: 8px;
+}
+
+.site-footer__social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #2E2622;
+  border-radius: 999px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.site-footer__social a:hover {
+  color: var(--crema);
+  border-color: rgba(251, 238, 217, 0.4);
+}
+
+.site-footer__copy {
+  grid-area: copy;
+  justify-self: end;
+}
+
+@media (max-width: 900px) {
+  .site-footer__inner {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'brand'
+      'address'
+      'hours'
+      'social'
+      'copy';
+    gap: 14px;
+  }
+
+  .site-footer__hours {
+    justify-content: flex-start;
+  }
+
+  .site-footer__social,
+  .site-footer__copy {
+    justify-self: start;
+  }
+}
