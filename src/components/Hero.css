@@ -1,11 +1,11 @@
-/* Dimensioni riprese dal vecchio hero, che si adattava bene a tutti gli
-   schermi: alto quanto lo schermo (100vh = su iPhone l'altezza con la barra
-   di Safari ridotta, così sotto non spunta mai la sezione successiva). */
+/* Alto quanto l'area visibile dello schermo. Su iOS Safari 100vh è la
+   viewport "large" (barre nascoste), più alta di quella reale: 100svh è
+   l'altezza visibile con le barre, 100vh resta come fallback. */
 .hero {
   position: relative;
   width: 100%;
-  height: 100vh;
-  min-height: 700px;
+  height: 100vh;    /* fallback browser vecchi */
+  height: 100svh;   /* iOS: altezza visibile reale, barre comprese */
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -81,10 +81,9 @@
   letter-spacing: 0.08em;
 }
 
-/* Come nel vecchio hero: su telefono niente minimo fisso di 700px */
+/* Su telefono: almeno l'altezza visibile reale */
 @media (max-width: 768px) {
   .hero {
-    min-height: 100vh;
     min-height: 100svh;
   }
 

@@ -7,6 +7,7 @@
 
 .afterdinner-page {
   min-height: 100vh;
+  min-height: 100svh;
   background: var(--color-black);
   color: var(--color-cream);
   position: relative;
