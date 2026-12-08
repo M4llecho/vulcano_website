@@ -6,6 +6,7 @@ import Food from './components/Food'
 import BookingInfo from './components/BookingInfo'
 import Events from './components/Events'
 import AfterDinner from './components/AfterDinner'
+import NotFound from './components/NotFound'
 import SiteHeader from './components/SiteHeader'
 import SiteFooter from './components/SiteFooter'
 import './App.css'
@@ -51,6 +52,7 @@ export function AppRoutes() {
           <Route path="/info" element={<BookingInfo />} />
           <Route path="/events" element={<Events />} />
           <Route path="/afterdinner" element={<AfterDinner />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <SiteFooter />

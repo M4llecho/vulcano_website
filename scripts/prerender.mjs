@@ -8,6 +8,8 @@
 //   dist/index.html, dist/<route>/index.html
 // Il template originale (#root vuoto) resta in dist/spa.html: serve alle
 // route non prerenderizzate (/afterdinner), vedi la rewrite in vercel.json.
+// La pagina 404 (route *) diventa dist/404.html: Vercel la serve con stato
+// 404 a ogni URL che non corrisponde a un file.
 // Scrive anche dist/sitemap.xml con le stesse route e la data della build,
 // così la sitemap non resta mai indietro.
 
@@ -47,17 +49,24 @@ const { render } = await import(pathToFileURL(path.join(ssrOut, 'entry-server.js
 const template = await readFile(path.join(dist, 'index.html'), 'utf8')
 await writeFile(path.join(dist, 'spa.html'), template)
 
-for (const { path: route } of ROUTES) {
+// HTML completo di una route: tag di Helmet al posto del <title> del template,
+// pagina renderizzata dentro #root
+const pageHtml = (route) => {
   const { html, head } = render(route)
-  const page = template
+  return template
     .replace(/<title>[\s\S]*?<\/title>/, head)
     .replace('<div id="root"></div>', `<div id="root">${html}</div>`)
+}
 
+for (const { path: route } of ROUTES) {
   const dir = path.join(dist, route)
   await mkdir(dir, { recursive: true })
-  await writeFile(path.join(dir, 'index.html'), page)
+  await writeFile(path.join(dir, 'index.html'), pageHtml(route))
   console.log(`prerender: ${route}`)
 }
+
+await writeFile(path.join(dist, '404.html'), pageHtml('/404'))
+console.log('prerender: 404.html')
 
 const lastmod = new Date().toISOString().slice(0, 10)
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

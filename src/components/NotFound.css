@@ -1,0 +1,42 @@
+/* 404 — sobria, su fondo notte come Prenota e footer */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  min-height: 70svh;
+  padding: 96px var(--page-gutter);
+  background: var(--notte);
+  color: var(--crema);
+  font-family: var(--font-body);
+  font-weight: 300;
+  text-align: center;
+}
+
+.not-found__mark {
+  margin-bottom: 28px;
+}
+
+.not-found__title {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(36px, 4.5vw, 56px);
+  line-height: 1.1;
+  color: #E3C9A6;
+}
+
+.not-found__text {
+  max-width: 440px;
+  margin: 0 0 36px;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.not-found__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
