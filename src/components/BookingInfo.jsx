@@ -1,5 +1,5 @@
 import Seo from './Seo'
-import { HOURS, WHATSAPP_URL, formatHours } from '../data/site'
+import { ADDRESS, HOURS, WHATSAPP_URL, formatHours } from '../data/site'
 import './BookingInfo.css'
 
 const META_TITLE = 'Orari, Prenotazioni e Dress Code | Vulcano Ponte Milvio'
@@ -22,7 +22,7 @@ export default function BookingInfo() {
 
             <div className="info__inner">
                 <header className="info__intro">
-                    <h1 className="info__title">Informazioni & Policy</h1>
+                    <h1 className="info__title">Orari, prenotazioni e policy</h1>
                     <p className="info__lead">
                         Per garantire a tutti i nostri ospiti un'esperienza piacevole e sicura, ti invitiamo a leggere le seguenti informazioni.
                     </p>
@@ -38,6 +38,17 @@ export default function BookingInfo() {
                                 </div>
                             ))}
                         </dl>
+                    </InfoBlock>
+
+                    <InfoBlock id="come-arrivare" title="Come arrivare">
+                        <p>
+                            Vulcano è in {ADDRESS.street}, {ADDRESS.postalCode} {ADDRESS.city}, nel quartiere di Ponte Milvio, a Roma nord.
+                        </p>
+                        <p>
+                            <a href={ADDRESS.mapsUrl} target="_blank" rel="noopener noreferrer">
+                                Apri il percorso su Google Maps
+                            </a>
+                        </p>
                     </InfoBlock>
 
                     <InfoBlock id="ingresso" title="Ingresso & Selezione">

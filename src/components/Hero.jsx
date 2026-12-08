@@ -67,7 +67,7 @@ export default function Hero() {
           />
           <span className="hero__tagline" aria-hidden="true">Dinner to Club</span>
         </h1>
-        <h2 className="visually-hidden">Cucina con pizza, Cocktail Bar, Terrace and Events</h2>
+        <h2 className="visually-hidden">Cucina mediterranea con pizza, cocktail bar, terrazza, eventi e DJ set a Ponte Milvio</h2>
         <SectionLink to="#prenota" className="pill pill--lava hero__cta">
           Prenota l'esperienza
         </SectionLink>

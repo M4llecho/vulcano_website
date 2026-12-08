@@ -75,6 +75,12 @@
   margin-bottom: 0;
 }
 
+.info__block-body a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #9A3A2A;
+}
+
 .info__list {
   margin: 0 0 14px;
   padding-left: 18px;

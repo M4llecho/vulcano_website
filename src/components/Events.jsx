@@ -1,5 +1,6 @@
 import Seo from './Seo'
-import { FORMULE, EVENTS_WHATSAPP_URL } from '../data/formule-eventi'
+import { FORMULE } from '../data/formule-eventi'
+import { OCCASIONI, FAQ, eventWhatsappUrl } from '../data/eventi'
 import './Events.css'
 
 const META_TITLE = 'Feste di Laurea, Aziendali e Private | Vulcano Ponte Milvio'
@@ -41,9 +42,9 @@ export default function Events() {
 
             <div className="events__inner">
                 <header className="events__intro">
-                    <h1 className="events__title">Formule Evento</h1>
+                    <h1 className="events__title">Feste ed eventi a Ponte Milvio</h1>
                     <p className="events__lead">
-                        Scegli la formula perfetta per il tuo evento, oppure contattaci per organizzare al meglio il tuo evento privato come lauree e compleanni: ogni dettaglio è pensato per offrirti una serata indimenticabile.
+                        Lauree, compleanni, feste aziendali e private: da Vulcano la serata comincia con l'aperitivo, prosegue a cena e finisce sulle note del DJ set. Scegli una delle formule oppure contattaci per un evento su misura.
                     </p>
                     <p className="events__condition">
                         Le formule sono applicabili solo per tavoli{NBSP}da{NBSP}8+{NBSP}persone.
@@ -56,13 +57,43 @@ export default function Events() {
                     ))}
                 </div>
 
+                <section className="events__occasions" aria-labelledby="occasioni-title">
+                    <h2 id="occasioni-title" className="events__section-title">Ogni occasione, la sua serata</h2>
+                    <div className="events__occasion-grid">
+                        {OCCASIONI.map(({ id, title, text, whatsapp }) => (
+                            <article key={id} id={id} className="events__occasion">
+                                <h3 className="events__occasion-title">{title}</h3>
+                                <p>{text}</p>
+                                <a
+                                    href={eventWhatsappUrl(whatsapp)}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="events__occasion-link"
+                                >
+                                    Scrivici su WhatsApp
+                                </a>
+                            </article>
+                        ))}
+                    </div>
+                </section>
+
+                <section className="events__faq" aria-labelledby="faq-title">
+                    <h2 id="faq-title" className="events__section-title">Domande frequenti</h2>
+                    {FAQ.map(({ q, a }) => (
+                        <details key={q} className="events__faq-item">
+                            <summary>{q}</summary>
+                            <p>{a}</p>
+                        </details>
+                    ))}
+                </section>
+
                 <section className="events__private" aria-labelledby="privati-title">
-                    <h2 id="privati-title" className="events__group-title">Eventi Privati</h2>
+                    <h2 id="privati-title" className="events__group-title">Organizza il tuo evento</h2>
                     <p>
-                        Per eventi in esclusiva, con la possibilità di riservare l'intera location o sale dedicate, e per cene private, offriamo la massima flessibilità. Contattateci per concordare menu personalizzati su misura, studiati per soddisfare ogni esigenza specifica e garantire un'esperienza indimenticabile.
+                        Raccontaci la tua idea: la data, quanti sarete e che festa hai in mente. Ti rispondiamo su WhatsApp con la proposta più adatta, dal tavolo riservato all'intera location.
                     </p>
                     <a
-                        href={EVENTS_WHATSAPP_URL}
+                        href={eventWhatsappUrl()}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="pill pill--lava"

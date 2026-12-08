@@ -54,13 +54,16 @@ export default function Food() {
       <div className="menu-page__inner">
         <header className="menu-page__intro">
           <p className="menu-page__kicker">Delirio sensoriale</p>
-          <h1 className="menu-page__title">La Cena</h1>
+          <h1 className="menu-page__title">
+            La Cena
+            <span className="visually-hidden"> · cucina mediterranea e pizza a Ponte Milvio</span>
+          </h1>
           <img
             className="menu-page__illustration menu-page__illustration--tavola"
             src={ILLUSTRAZIONI.tavola.src}
             width={ILLUSTRAZIONI.tavola.width}
             height={ILLUSTRAZIONI.tavola.height}
-            alt=""
+            alt="Illustrazione ad acquerello di una tavola imbandita con ospiti eleganti a cena"
             fetchpriority="high"
           />
         </header>

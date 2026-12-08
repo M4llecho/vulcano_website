@@ -21,7 +21,3 @@ export const FORMULE = [
     ],
   },
 ]
-
-export const EVENTS_WHATSAPP_URL = `https://wa.me/393514072720?text=${encodeURIComponent(
-  'Ciao, vorrei organizzare un evento presso Vulcano.'
-)}`

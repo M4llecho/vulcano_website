@@ -36,13 +36,16 @@ export default function Cocktails() {
       <div className="menu-page__inner">
         <header className="menu-page__intro">
           <p className="menu-page__kicker">I nostri cocktail d'autore</p>
-          <h1 className="menu-page__title">Alchimia Liquida</h1>
+          <h1 className="menu-page__title">
+            Alchimia Liquida
+            <span className="visually-hidden"> · cocktail bar e mixology a Ponte Milvio</span>
+          </h1>
           <img
             className="menu-page__illustration menu-page__illustration--ballerini"
             src={ILLUSTRAZIONI.ballerini.src}
             width={ILLUSTRAZIONI.ballerini.width}
             height={ILLUSTRAZIONI.ballerini.height}
-            alt=""
+            alt="Illustrazione ad acquerello di quattro ospiti eleganti che ballano"
             fetchpriority="high"
           />
         </header>
