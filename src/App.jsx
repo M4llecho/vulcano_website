@@ -36,9 +36,11 @@ function Header() {
   return pathname === '/afterdinner' ? null : <SiteHeader />
 }
 
-function App() {
+// Tutto il sito senza il router: nel browser lo avvolge BrowserRouter
+// (App, qui sotto), nel prerender in build StaticRouter (entry-server.jsx).
+export function AppRoutes() {
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
       <Header />
       <main className="app">
@@ -52,6 +54,14 @@ function App() {
         </Routes>
       </main>
       <SiteFooter />
+    </>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   )
 }
