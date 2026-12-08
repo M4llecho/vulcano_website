@@ -47,7 +47,7 @@ function Column({ blocks }) {
 export default function Food() {
   return (
     <div className="menu-page">
-      <Seo path="/food" title={META_TITLE} description={META_DESCRIPTION}>
+      <Seo path="/food" title={META_TITLE} description={META_DESCRIPTION} breadcrumb="Cucina">
         <link rel="stylesheet" href={MENU_FONTS} />
       </Seo>
 

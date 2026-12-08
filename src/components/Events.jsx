@@ -1,11 +1,15 @@
 import Seo from './Seo'
 import { FORMULE } from '../data/formule-eventi'
 import { OCCASIONI, FAQ, eventWhatsappUrl } from '../data/eventi'
+import { restaurantWithOffers, eventServices, faqPage } from '../seo/schema'
 import './Events.css'
 
 const META_TITLE = 'Feste di Laurea, Aziendali e Private | Vulcano Ponte Milvio'
 const META_DESCRIPTION =
   'Feste di laurea, aziendali, compleanni e feste private a Ponte Milvio: formule da 20€, location in esclusiva e DJ set. Organizza il tuo evento da Vulcano.'
+
+// Dati strutturati: ristorante con le offerte evento, servizi e FAQ
+const SCHEMA = [restaurantWithOffers(), ...eventServices(), faqPage()]
 
 // Spazio indivisibile attorno ai numeri: "ogni 4", "2 Cocktail" non si
 // spezzano mai su due righe.
@@ -38,7 +42,13 @@ function FormulaGroup({ id, title, items }) {
 export default function Events() {
     return (
         <div className="events">
-            <Seo path="/events" title={META_TITLE} description={META_DESCRIPTION} />
+            <Seo
+                path="/events"
+                title={META_TITLE}
+                description={META_DESCRIPTION}
+                breadcrumb="Eventi"
+                schema={SCHEMA}
+            />
 
             <div className="events__inner">
                 <header className="events__intro">

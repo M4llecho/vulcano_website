@@ -29,7 +29,7 @@ const COLUMNS = [['cocktails'], ['spritz', 'analcolici']]
 export default function Cocktails() {
   return (
     <div className="menu-page">
-      <Seo path="/cocktails" title={META_TITLE} description={META_DESCRIPTION}>
+      <Seo path="/cocktails" title={META_TITLE} description={META_DESCRIPTION} breadcrumb="Cocktail">
         <link rel="stylesheet" href={MENU_FONTS} />
       </Seo>
 

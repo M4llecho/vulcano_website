@@ -8,7 +8,14 @@ export const ADDRESS = {
   street: 'Via Flaminia, 479',
   postalCode: '00191',
   city: 'Roma',
-  mapsUrl: 'https://maps.google.com/?q=Via+Flaminia+479+Roma',
+  mapsUrl: 'https://maps.app.goo.gl/eWWJ1ZGWRX8KYLYt8',
+}
+
+// Posizione dalla scheda Google del locale (dati strutturati)
+export const GEO = {
+  latitude: 41.9381354,
+  longitude: 12.4679681,
+  mapUrl: 'https://www.google.com/maps?cid=7276291449939272560',
 }
 
 export const PHONES = [
@@ -23,6 +30,8 @@ export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURICo
 export const SOCIAL = {
   instagram: 'https://instagram.com/vulcanopontemilvio/',
   facebook: 'https://www.facebook.com/VulcanoPonteMilvio/',
+  tripadvisor:
+    'https://www.tripadvisor.it/Restaurant_Review-g187791-d26909401-Reviews-Vulcano_Ponte_Milvio-Rome_Lazio.html',
 }
 
 // days: giorni schema.org per il JSON-LD; opens/closes null = chiuso

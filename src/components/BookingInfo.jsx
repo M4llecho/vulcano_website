@@ -18,7 +18,7 @@ function InfoBlock({ id, title, children }) {
 export default function BookingInfo() {
     return (
         <div className="info">
-            <Seo path="/info" title={META_TITLE} description={META_DESCRIPTION} />
+            <Seo path="/info" title={META_TITLE} description={META_DESCRIPTION} breadcrumb="Info" />
 
             <div className="info__inner">
                 <header className="info__intro">
