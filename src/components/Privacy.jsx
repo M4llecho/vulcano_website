@@ -41,9 +41,23 @@ export default function Privacy() {
             <p>
               Questo è un sito vetrina: non richiede registrazione, non vende online e non
               raccoglie dati tramite moduli di contatto. Le prenotazioni avvengono via telefono o
-              WhatsApp. L'unico trattamento riguarda i cookie analitici di Google Analytics 4, e
-              solo se presti il consenso tramite l'apposito banner (dati di navigazione in forma
+              WhatsApp. Misuriamo l'uso del sito in due modi: con statistiche anonime senza cookie
+              (Umami, vedi sotto) e con i cookie analitici di Google Analytics 4, questi solo se
+              presti il consenso tramite l'apposito banner (dati di navigazione in forma
               aggregata: pagine viste, provenienza del traffico, tipo di dispositivo).
+            </p>
+          </InfoBlock>
+
+          <InfoBlock id="statistiche-anonime" title="Statistiche anonime (Umami)">
+            <p>
+              Per contare le visite e i click sui pulsanti di prenotazione e WhatsApp usiamo Umami
+              Cloud, con dati ospitati nell'Unione europea. Umami non installa cookie, non usa
+              altri identificativi salvati sul tuo dispositivo e non conserva il tuo indirizzo IP:
+              raccoglie solo dati aggregati (pagina visitata, sito di provenienza, tipo di
+              browser e dispositivo, Paese) che non permettono di identificarti né di seguirti tra
+              una visita e l'altra. Per questo è attivo senza consenso, sulla base del nostro
+              legittimo interesse a capire come viene usato il sito (art. 6, par. 1, lett. f,
+              GDPR). Maggiori informazioni: <Web href="umami.is/privacy" />.
             </p>
           </InfoBlock>
 
@@ -55,7 +69,8 @@ export default function Privacy() {
               senza tracciare la navigazione. Solo dopo "Accetta" vengono installati i cookie di
               Google Analytics 4: _ga (distinzione degli utenti, durata fino a 24 mesi) e _ga_[ID]
               (stato della sessione, durata fino a 24 mesi). Non usiamo cookie di marketing,
-              pubblicità o profilazione, né strumenti di terze parti diversi da Google Analytics.
+              pubblicità o profilazione, né strumenti di terze parti diversi da Google Analytics e
+              Umami. I caratteri tipografici sono serviti dal nostro sito, senza richieste a Google.
             </p>
           </InfoBlock>
 

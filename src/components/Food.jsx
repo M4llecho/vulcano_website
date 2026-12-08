@@ -3,7 +3,6 @@ import MenuSection from './food/MenuSection'
 import AllergenLegend from './food/AllergenLegend'
 import menu from '../data/menu-cena.json'
 import { ILLUSTRAZIONI } from '../data/illustrazioni'
-import { MENU_FONTS } from './food/menuFonts'
 import SectionLink from './SectionLink'
 import './food/MenuPage.css'
 
@@ -47,9 +46,7 @@ function Column({ blocks }) {
 export default function Food() {
   return (
     <div className="menu-page">
-      <Seo path="/food" title={META_TITLE} description={META_DESCRIPTION} breadcrumb="Cucina">
-        <link rel="stylesheet" href={MENU_FONTS} />
-      </Seo>
+      <Seo path="/food" title={META_TITLE} description={META_DESCRIPTION} breadcrumb="Cucina" />
 
       <div className="menu-page__inner">
         <header className="menu-page__intro">

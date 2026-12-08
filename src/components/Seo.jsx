@@ -14,7 +14,7 @@ const OG_IMAGE = {
 // breadcrumb: nome della pagina nel percorso Home › pagina (pagine interne).
 // schema: altri nodi JSON-LD della pagina; il ristorante c'è sempre (se la
 // pagina non ne passa una versione sua, con lo stesso @id).
-// children: altri tag per <head> della pagina (es. il foglio dei font menu).
+// children: altri tag per <head> della pagina.
 export default function Seo({ title, description, path, type = 'website', breadcrumb, schema = [], children }) {
   const url = `${SITE_URL}${path}`
   const nodes = [

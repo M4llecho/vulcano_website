@@ -10,6 +10,12 @@ export const SITE_NAME = 'Vulcano Ponte Milvio'
 export const GA_MEASUREMENT_ID = 'G-76XFF6LSWZ'
 export const PRIVACY_URL = '/privacy'
 
+// Umami Cloud (src/analytics.js): statistiche anonime senza cookie, attive per
+// tutti i visitatori senza bisogno di consenso. Website ID e URL dello script
+// si copiano dalla dashboard di Umami. Con l'ID a null Umami è spento.
+export const UMAMI_WEBSITE_ID = '62cbeec2-d44c-4c4b-837b-5b54604b2f31'
+export const UMAMI_SCRIPT_URL = 'https://cloud.umami.is/script.js'
+
 export const ADDRESS = {
   street: 'Via Flaminia, 479',
   postalCode: '00191',

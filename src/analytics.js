@@ -1,14 +1,31 @@
-// Google Analytics 4 con consenso (Consent Mode v2, modalità base).
+// Due strumenti:
+// - Umami: statistiche anonime, senza cookie né dati personali, per tutti.
+// - Google Analytics 4 con consenso (Consent Mode v2, modalità base).
 // gtag.js viene caricato SOLO dopo "Accetta" nel banner: prima non parte
 // nessuna richiesta verso Google e non viene scritto nessun cookie.
 // La scelta resta in localStorage; si cambia da "Preferenze cookie" nel footer.
 
-import { GA_MEASUREMENT_ID, PRIVACY_URL } from './data/site'
+import { GA_MEASUREMENT_ID, PRIVACY_URL, UMAMI_WEBSITE_ID, UMAMI_SCRIPT_URL } from './data/site'
 
 const STORAGE_KEY = 'vulcano-cookie-consent' // 'granted' | 'denied'
 export const OPEN_PREFERENCES_EVENT = 'vulcano:cookie-preferences'
 
 export const analyticsEnabled = Boolean(GA_MEASUREMENT_ID && PRIVACY_URL) && !import.meta.env.DEV
+
+const umamiEnabled = Boolean(UMAMI_WEBSITE_ID) && !import.meta.env.DEV
+let umamiLoaded = false
+
+// Umami non usa cookie né salva l'IP: parte subito, senza consenso. Conta da
+// solo i cambi di pagina della SPA (history API).
+export function loadUmami() {
+  if (!umamiEnabled || umamiLoaded) return
+  umamiLoaded = true
+  const script = document.createElement('script')
+  script.defer = true
+  script.src = UMAMI_SCRIPT_URL
+  script.dataset.websiteId = UMAMI_WEBSITE_ID
+  document.head.appendChild(script)
+}
 
 let loaded = false
 // GA attivo: caricato e con consenso. Dopo un "Rifiuta" lo script resta in
@@ -98,8 +115,8 @@ export function trackPageView() {
   })
 }
 
-// Click sulle CTA. Senza consenso non fa nulla.
+// Click sulle CTA: sempre a Umami (anonimo), a GA solo con consenso.
 export function track(name, params = {}) {
-  if (!active()) return
-  gtag('event', name, params)
+  window.umami?.track(name, params)
+  if (active()) gtag('event', name, params)
 }

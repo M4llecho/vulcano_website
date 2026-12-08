@@ -1,6 +1,5 @@
 import Seo from './Seo'
 import MenuSection from './food/MenuSection'
-import { MENU_FONTS } from './food/menuFonts'
 import SectionLink from './SectionLink'
 import { DRINK_MENU, MINIMUM_SPEND_NOTE } from '../data/drink-list'
 import { ILLUSTRAZIONI } from '../data/illustrazioni'
@@ -29,9 +28,7 @@ const COLUMNS = [['cocktails'], ['spritz', 'analcolici']]
 export default function Cocktails() {
   return (
     <div className="menu-page">
-      <Seo path="/cocktails" title={META_TITLE} description={META_DESCRIPTION} breadcrumb="Cocktail">
-        <link rel="stylesheet" href={MENU_FONTS} />
-      </Seo>
+      <Seo path="/cocktails" title={META_TITLE} description={META_DESCRIPTION} breadcrumb="Cocktail" />
 
       <div className="menu-page__inner">
         <header className="menu-page__intro">

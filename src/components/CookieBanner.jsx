@@ -4,6 +4,7 @@ import { PRIVACY_URL } from '../data/site'
 import {
   analyticsEnabled,
   initAnalytics,
+  loadUmami,
   setConsent,
   storedConsent,
   trackPageView,
@@ -11,7 +12,7 @@ import {
 } from '../analytics'
 import './CookieBanner.css'
 
-// Banner cookie + page view di GA a ogni cambio pagina.
+// Avvio di Umami (senza consenso), banner cookie e page view di GA.
 // Compare alla prima visita (nessuna scelta salvata) e quando si clicca
 // "Preferenze cookie" nel footer. Rifiuta e Accetta hanno lo stesso peso.
 // Non su /afterdinner (menu da QR al tavolo). Si decide solo nel browser,
@@ -21,6 +22,7 @@ export default function CookieBanner() {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
+    loadUmami()
     if (!analyticsEnabled) return
     initAnalytics()
     if (storedConsent() === null) setOpen(true)
@@ -45,8 +47,8 @@ export default function CookieBanner() {
   return (
     <div className="cookie-banner" role="dialog" aria-live="polite" aria-label="Preferenze cookie">
       <p className="cookie-banner__text">
-        Usiamo cookie analitici di Google Analytics per capire come viene usato il sito, solo
-        con il tuo consenso.{' '}
+        Le statistiche di base sono anonime e senza cookie. Google Analytics, che usa cookie,
+        parte solo se accetti.{' '}
         <Link to={PRIVACY_URL}>Privacy e cookie</Link>
       </p>
       <div className="cookie-banner__actions">
