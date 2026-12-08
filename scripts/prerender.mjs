@@ -8,6 +8,8 @@
 //   dist/index.html, dist/<route>/index.html
 // Il template originale (#root vuoto) resta in dist/spa.html: serve alle
 // route non prerenderizzate (/afterdinner), vedi la rewrite in vercel.json.
+// Scrive anche dist/sitemap.xml con le stesse route e la data della build,
+// così la sitemap non resta mai indietro.
 
 import { build } from 'vite'
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'
@@ -18,7 +20,16 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
 const ssrOut = path.join(root, 'node_modules/.prerender')
 
-export const ROUTES = ['/', '/food', '/cocktails', '/events', '/info']
+const SITE_URL = 'https://www.vulcanopontemilvio.com'
+
+// Route pubbliche: /afterdinner (menu da QR) resta fuori, e in robots.txt
+const ROUTES = [
+  { path: '/', priority: '1.0', changefreq: 'weekly' },
+  { path: '/events', priority: '0.9', changefreq: 'weekly' },
+  { path: '/food', priority: '0.8', changefreq: 'monthly' },
+  { path: '/cocktails', priority: '0.8', changefreq: 'monthly' },
+  { path: '/info', priority: '0.7', changefreq: 'monthly' },
+]
 
 await build({
   root,
@@ -36,7 +47,7 @@ const { render } = await import(pathToFileURL(path.join(ssrOut, 'entry-server.js
 const template = await readFile(path.join(dist, 'index.html'), 'utf8')
 await writeFile(path.join(dist, 'spa.html'), template)
 
-for (const route of ROUTES) {
+for (const { path: route } of ROUTES) {
   const { html, head } = render(route)
   const page = template
     .replace(/<title>[\s\S]*?<\/title>/, head)
@@ -47,5 +58,21 @@ for (const route of ROUTES) {
   await writeFile(path.join(dir, 'index.html'), page)
   console.log(`prerender: ${route}`)
 }
+
+const lastmod = new Date().toISOString().slice(0, 10)
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${ROUTES.map(
+  ({ path: route, priority, changefreq }) => `  <url>
+    <loc>${SITE_URL}${route}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>${changefreq}</changefreq>
+    <priority>${priority}</priority>
+  </url>`
+).join('\n')}
+</urlset>
+`
+await writeFile(path.join(dist, 'sitemap.xml'), sitemap)
+console.log(`sitemap: ${ROUTES.length} URL, lastmod ${lastmod}`)
 
 await rm(ssrOut, { recursive: true, force: true })
