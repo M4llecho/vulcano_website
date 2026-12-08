@@ -13,7 +13,7 @@ export function scrollToSection(id) {
   return true
 }
 
-export default function SectionLink({ to, children, ...props }) {
+export default function SectionLink({ to, children, onClick, ...props }) {
   const { pathname } = useLocation()
   const [path, id] = to.split('#')
   const samePage = !path || path === pathname
@@ -23,6 +23,7 @@ export default function SectionLink({ to, children, ...props }) {
       <a
         href={`#${id}`}
         onClick={(e) => {
+          onClick?.(e)
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
           if (scrollToSection(id)) e.preventDefault()
         }}
@@ -34,7 +35,7 @@ export default function SectionLink({ to, children, ...props }) {
   }
 
   return (
-    <Link to={to} {...props}>
+    <Link to={to} onClick={onClick} {...props}>
       {children}
     </Link>
   )

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { ADDRESS, HOURS, PHONES, SOCIAL, formatHours } from '../data/site'
+import { ADDRESS, HOURS, PHONES, PRIVACY_URL, SOCIAL, formatHours } from '../data/site'
+import { analyticsEnabled, openCookiePreferences } from '../analytics'
 import { InstagramIcon, FacebookIcon } from './SocialIcons'
 import './SiteFooter.css'
 
@@ -43,9 +44,19 @@ export default function SiteFooter() {
           </a>
         </div>
 
-        <p className="site-footer__copy">
-          &copy; 2025 Vulcano Ponte Milvio. Tutti i diritti riservati.
-        </p>
+        <div className="site-footer__copy">
+          <p>&copy; 2025 Vulcano Ponte Milvio. Tutti i diritti riservati.</p>
+          {PRIVACY_URL && (
+            <p className="site-footer__legal">
+              <Link to={PRIVACY_URL}>Privacy</Link>
+              {analyticsEnabled && (
+                <button type="button" onClick={openCookiePreferences}>
+                  Preferenze cookie
+                </button>
+              )}
+            </p>
+          )}
+        </div>
       </div>
     </footer>
   )

@@ -1,0 +1,78 @@
+/* Banner cookie: barra sobria in basso, fondo notte come footer e Prenota */
+.cookie-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px 28px;
+  padding: 18px 22px;
+  background: var(--notte);
+  color: #A3937F;
+  border: 1px solid #2E2622;
+  border-radius: 14px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cookie-banner__text {
+  margin: 0;
+  flex: 1;
+}
+
+.cookie-banner__text a {
+  color: var(--crema);
+  text-decoration: underline;
+  text-decoration-color: rgba(251, 238, 217, 0.4);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.cookie-banner__actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Rifiuta e Accetta identici: nessuna scelta spinta più dell'altra */
+.cookie-banner__btn {
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid rgba(251, 238, 217, 0.5);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--crema);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cookie-banner__btn:hover {
+  background: var(--crema);
+  color: var(--notte);
+}
+
+@media (max-width: 600px) {
+  .cookie-banner {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 18px;
+  }
+
+  .cookie-banner__actions .cookie-banner__btn {
+    flex: 1;
+  }
+}

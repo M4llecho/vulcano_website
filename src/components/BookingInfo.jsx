@@ -1,12 +1,13 @@
 import Seo from './Seo'
 import { ADDRESS, HOURS, WHATSAPP_URL, formatHours } from '../data/site'
+import { track } from '../analytics'
 import './BookingInfo.css'
 
 const META_TITLE = 'Orari, Prenotazioni e Dress Code | Vulcano Ponte Milvio'
 const META_DESCRIPTION =
   'Orari di apertura, prenotazioni su WhatsApp, dress code e policy di ingresso di Vulcano. Come arrivare in Via Flaminia 479, a Ponte Milvio, Roma nord.'
 
-function InfoBlock({ id, title, children }) {
+export function InfoBlock({ id, title, children }) {
     return (
         <section className="info__block" aria-labelledby={`${id}-title`}>
             <h2 id={`${id}-title`} className="info__block-title">{title}</h2>
@@ -98,6 +99,7 @@ export default function BookingInfo() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="pill pill--lava"
+                        onClick={() => track('whatsapp_click', { location: 'info' })}
                     >
                         Prenota su WhatsApp
                     </a>

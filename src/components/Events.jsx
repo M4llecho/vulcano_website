@@ -2,6 +2,7 @@ import Seo from './Seo'
 import { FORMULE } from '../data/formule-eventi'
 import { OCCASIONI, FAQ, eventWhatsappUrl } from '../data/eventi'
 import { restaurantWithOffers, eventServices, faqPage } from '../seo/schema'
+import { track } from '../analytics'
 import './Events.css'
 
 const META_TITLE = 'Feste di Laurea, Aziendali e Private | Vulcano Ponte Milvio'
@@ -79,6 +80,7 @@ export default function Events() {
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="events__occasion-link"
+                                    onClick={() => track('event_contact', { occasion: id })}
                                 >
                                     Scrivici su WhatsApp
                                 </a>
@@ -107,6 +109,7 @@ export default function Events() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="pill pill--lava"
+                        onClick={() => track('event_contact', { occasion: 'generale' })}
                     >
                         Prenota il tuo evento
                     </a>

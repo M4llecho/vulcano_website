@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import SectionLink from './SectionLink'
+import { track } from '../analytics'
 import './Hero.css'
 
 // Video compresso e primo fotogramma come poster (scripts/make-media.mjs): il
@@ -69,7 +70,11 @@ export default function Hero() {
           <span className="hero__tagline" aria-hidden="true">Dinner to Club</span>
         </h1>
         <h2 className="visually-hidden">Cucina mediterranea con pizza, cocktail bar, terrazza, eventi e DJ set a Ponte Milvio</h2>
-        <SectionLink to="#prenota" className="pill pill--lava hero__cta">
+        <SectionLink
+          to="#prenota"
+          className="pill pill--lava hero__cta"
+          onClick={() => track('cta_prenota', { location: 'hero' })}
+        >
           Prenota l'esperienza
         </SectionLink>
       </div>

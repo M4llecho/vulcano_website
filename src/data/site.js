@@ -4,6 +4,12 @@
 export const SITE_URL = 'https://www.vulcanopontemilvio.com'
 export const SITE_NAME = 'Vulcano Ponte Milvio'
 
+// Google Analytics 4 (src/analytics.js). Parte solo con il consenso al banner
+// cookie, e il banner compare solo se c'è la pagina della privacy: con
+// PRIVACY_URL a null spariscono banner, GA e link nel footer.
+export const GA_MEASUREMENT_ID = 'G-76XFF6LSWZ'
+export const PRIVACY_URL = '/privacy'
+
 export const ADDRESS = {
   street: 'Via Flaminia, 479',
   postalCode: '00191',

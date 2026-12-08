@@ -6,9 +6,11 @@ import Food from './components/Food'
 import BookingInfo from './components/BookingInfo'
 import Events from './components/Events'
 import AfterDinner from './components/AfterDinner'
+import Privacy from './components/Privacy'
 import NotFound from './components/NotFound'
 import SiteHeader from './components/SiteHeader'
 import SiteFooter from './components/SiteFooter'
+import CookieBanner from './components/CookieBanner'
 import './App.css'
 
 // Come nel vecchio sito: a ogni cambio pagina si torna in cima, e il resto
@@ -51,11 +53,13 @@ export function AppRoutes() {
           <Route path="/food" element={<Food />} />
           <Route path="/info" element={<BookingInfo />} />
           <Route path="/events" element={<Events />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="/afterdinner" element={<AfterDinner />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <SiteFooter />
+      <CookieBanner />
     </>
   )
 }

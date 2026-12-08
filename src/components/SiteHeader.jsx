@@ -1,5 +1,6 @@
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import SectionLink from './SectionLink'
+import { track } from '../analytics'
 import './SiteHeader.css'
 
 const LINKS = [
@@ -11,7 +12,7 @@ const LINKS = [
 
 // overlay: sopra il video della home · light: pagine menu · dark: altre pagine
 const MENU_PAGES = ['/food', '/cocktails']
-const CREAM_PAGES = ['/events', '/info']
+const CREAM_PAGES = ['/events', '/info', '/privacy']
 
 function variantFor(pathname) {
   if (pathname === '/') return 'overlay'
@@ -43,7 +44,11 @@ export default function SiteHeader() {
             {label}
           </NavLink>
         ))}
-        <SectionLink to="/#prenota" className="site-header__cta">
+        <SectionLink
+          to="/#prenota"
+          className="site-header__cta"
+          onClick={() => track('cta_prenota', { location: 'header' })}
+        >
           Prenota
         </SectionLink>
       </nav>

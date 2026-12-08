@@ -120,6 +120,33 @@
 .site-footer__copy {
   grid-area: copy;
   justify-self: end;
+  text-align: right;
+}
+
+.site-footer__legal {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.site-footer__legal a,
+.site-footer__legal button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(163, 147, 127, 0.4);
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.site-footer__legal a:hover,
+.site-footer__legal button:hover {
+  color: var(--crema);
 }
 
 @media (max-width: 900px) {
@@ -141,5 +168,10 @@
   .site-footer__social,
   .site-footer__copy {
     justify-self: start;
+    text-align: left;
+  }
+
+  .site-footer__legal {
+    justify-content: flex-start;
   }
 }

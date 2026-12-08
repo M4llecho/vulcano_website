@@ -24,14 +24,17 @@ const ssrOut = path.join(root, 'node_modules/.prerender')
 
 const SITE_URL = 'https://www.vulcanopontemilvio.com'
 
-// Route pubbliche: /afterdinner (menu da QR) resta fuori, e in robots.txt
+// Route prerenderizzate. /afterdinner (menu da QR) resta fuori; /privacy è
+// una pagina di servizio: prerenderizzata ma non in sitemap.
 const ROUTES = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: '/events', priority: '0.9', changefreq: 'weekly' },
   { path: '/food', priority: '0.8', changefreq: 'monthly' },
   { path: '/cocktails', priority: '0.8', changefreq: 'monthly' },
   { path: '/info', priority: '0.7', changefreq: 'monthly' },
+  { path: '/privacy', sitemap: false },
 ]
+const SITEMAP_ROUTES = ROUTES.filter((r) => r.sitemap !== false)
 
 await build({
   root,
@@ -71,7 +74,7 @@ console.log('prerender: 404.html')
 const lastmod = new Date().toISOString().slice(0, 10)
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${ROUTES.map(
+${SITEMAP_ROUTES.map(
   ({ path: route, priority, changefreq }) => `  <url>
     <loc>${SITE_URL}${route}</loc>
     <lastmod>${lastmod}</lastmod>
@@ -82,6 +85,6 @@ ${ROUTES.map(
 </urlset>
 `
 await writeFile(path.join(dist, 'sitemap.xml'), sitemap)
-console.log(`sitemap: ${ROUTES.length} URL, lastmod ${lastmod}`)
+console.log(`sitemap: ${SITEMAP_ROUTES.length} URL, lastmod ${lastmod}`)
 
 await rm(ssrOut, { recursive: true, force: true })

@@ -75,10 +75,22 @@
   margin-bottom: 0;
 }
 
-.info__block-body a {
+.info__block-body a,
+.info__inline-button {
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-color: #9A3A2A;
+  overflow-wrap: anywhere;
+}
+
+/* "Preferenze cookie" nel testo di /privacy: un link che apre il banner */
+.info__inline-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 
 .info__list {
