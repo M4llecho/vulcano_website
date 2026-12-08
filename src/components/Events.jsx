@@ -1,10 +1,10 @@
-import { Helmet } from 'react-helmet-async'
+import Seo from './Seo'
 import { FORMULE, EVENTS_WHATSAPP_URL } from '../data/formule-eventi'
 import './Events.css'
 
-const META_TITLE = 'Le formule di Vulcano: La Location per le tue Serate Speciali'
+const META_TITLE = 'Feste di Laurea, Aziendali e Private | Vulcano Ponte Milvio'
 const META_DESCRIPTION =
-    'Compleanni, lauree o cene aziendali? Scopri le nostre formule dedicate con drink list esclusiva e DJ set. Rendi unica la tua festa a Ponte Milvio.'
+  'Feste di laurea, aziendali, compleanni e feste private a Ponte Milvio: formule da 20€, location in esclusiva e DJ set. Organizza il tuo evento da Vulcano.'
 
 // Spazio indivisibile attorno ai numeri: "ogni 4", "2 Cocktail" non si
 // spezzano mai su due righe.
@@ -37,25 +37,7 @@ function FormulaGroup({ id, title, items }) {
 export default function Events() {
     return (
         <div className="events">
-            <Helmet>
-                <title>{META_TITLE}</title>
-                <meta name="description" content={META_DESCRIPTION} />
-                <link rel="canonical" href="https://www.vulcanopontemilvio.com/events" />
-
-                {/* Open Graph / Facebook */}
-                <meta property="og:type" content="website" />
-                <meta property="og:url" content="https://www.vulcanopontemilvio.com/events" />
-                <meta property="og:title" content={META_TITLE} />
-                <meta property="og:description" content={META_DESCRIPTION} />
-                <meta property="og:image" content="https://www.vulcanopontemilvio.com/logo_vulcano.png" />
-
-                {/* Twitter */}
-                <meta property="twitter:card" content="summary_large_image" />
-                <meta property="twitter:url" content="https://www.vulcanopontemilvio.com/events" />
-                <meta property="twitter:title" content={META_TITLE} />
-                <meta property="twitter:description" content={META_DESCRIPTION} />
-                <meta property="twitter:image" content="https://www.vulcanopontemilvio.com/logo_vulcano.png" />
-            </Helmet>
+            <Seo path="/events" title={META_TITLE} description={META_DESCRIPTION} />
 
             <div className="events__inner">
                 <header className="events__intro">

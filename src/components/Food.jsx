@@ -1,4 +1,4 @@
-import { Helmet } from 'react-helmet-async'
+import Seo from './Seo'
 import MenuSection from './food/MenuSection'
 import AllergenLegend from './food/AllergenLegend'
 import menu from '../data/menu-cena.json'
@@ -6,6 +6,10 @@ import { ILLUSTRAZIONI } from '../data/illustrazioni'
 import { MENU_FONTS } from './food/menuFonts'
 import SectionLink from './SectionLink'
 import './food/MenuPage.css'
+
+const META_TITLE = 'Menù: Cucina Mediterranea e Pizza a Ponte Milvio | Vulcano'
+const META_DESCRIPTION =
+  'Il menù di Vulcano a Ponte Milvio: antipasti, primi, secondi e la nostra pizza, la pinsa romana. Cucina mediterranea in sala o in terrazza, a Roma nord.'
 
 const PDF_URL = '/menu/Menu_Vulcano_La_Cena.pdf'
 
@@ -41,32 +45,11 @@ function Column({ blocks }) {
 }
 
 export default function Food() {
-  const META_DESCRIPTION =
-    'Antipasti gourmet, primi della tradizione romana e una selezione di pizze romane. Prenota il tuo tavolo per una cena indimenticabile a Roma Nord.'
-  const META_TITLE = 'Il Menu di Vulcano | Cucina con Pizza a Ponte Milvio'
-
   return (
     <div className="menu-page">
-      <Helmet>
-        <title>{META_TITLE}</title>
-        <meta name="description" content={META_DESCRIPTION} />
-        <link rel="canonical" href="https://www.vulcanopontemilvio.com/food" />
+      <Seo path="/food" title={META_TITLE} description={META_DESCRIPTION}>
         <link rel="stylesheet" href={MENU_FONTS} />
-
-        {/* Open Graph / Facebook */}
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.vulcanopontemilvio.com/food" />
-        <meta property="og:title" content={META_TITLE} />
-        <meta property="og:description" content={META_DESCRIPTION} />
-        <meta property="og:image" content="https://www.vulcanopontemilvio.com/logo_vulcano.png" />
-
-        {/* Twitter */}
-        <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:url" content="https://www.vulcanopontemilvio.com/food" />
-        <meta property="twitter:title" content={META_TITLE} />
-        <meta property="twitter:description" content={META_DESCRIPTION} />
-        <meta property="twitter:image" content="https://www.vulcanopontemilvio.com/logo_vulcano.png" />
-      </Helmet>
+      </Seo>
 
       <div className="menu-page__inner">
         <header className="menu-page__intro">

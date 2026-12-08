@@ -1,4 +1,4 @@
-import { Helmet } from 'react-helmet-async'
+import Seo from './Seo'
 import MenuSection from './food/MenuSection'
 import { MENU_FONTS } from './food/menuFonts'
 import SectionLink from './SectionLink'
@@ -6,9 +6,9 @@ import { DRINK_MENU, MINIMUM_SPEND_NOTE } from '../data/drink-list'
 import { ILLUSTRAZIONI } from '../data/illustrazioni'
 import './food/MenuPage.css'
 
-const META_TITLE = 'La drinklist di vulcano | Cocktail Bar e Mixology a Ponte Milvio'
+const META_TITLE = "Cocktail Bar e Mixology d'autore a Ponte Milvio | Vulcano"
 const META_DESCRIPTION =
-  'Dai Signature Drinks ai classici rivisitati. Scopri la nostra drink list esclusiva, perfetta per un aperitivo o un dopocena vibrante da VULCANO.'
+  "Signature cocktail, classici rivisitati, spritz e analcolici: la drink list del cocktail bar di Vulcano a Ponte Milvio, per l'aperitivo e il dopocena."
 
 // Dalla lista di /afterdinner prendiamo solo Cocktails, Spritz e Analcolici,
 // in tre sezioni separate. Niente fascia notturna: qui i cocktail sono sempre
@@ -29,26 +29,9 @@ const COLUMNS = [['cocktails'], ['spritz', 'analcolici']]
 export default function Cocktails() {
   return (
     <div className="menu-page">
-      <Helmet>
-        <title>{META_TITLE}</title>
-        <meta name="description" content={META_DESCRIPTION} />
-        <link rel="canonical" href="https://www.vulcanopontemilvio.com/cocktails" />
+      <Seo path="/cocktails" title={META_TITLE} description={META_DESCRIPTION}>
         <link rel="stylesheet" href={MENU_FONTS} />
-
-        {/* Open Graph / Facebook */}
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.vulcanopontemilvio.com/cocktails" />
-        <meta property="og:title" content={META_TITLE} />
-        <meta property="og:description" content={META_DESCRIPTION} />
-        <meta property="og:image" content="https://www.vulcanopontemilvio.com/logo_vulcano.png" />
-
-        {/* Twitter */}
-        <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:url" content="https://www.vulcanopontemilvio.com/cocktails" />
-        <meta property="twitter:title" content={META_TITLE} />
-        <meta property="twitter:description" content={META_DESCRIPTION} />
-        <meta property="twitter:image" content="https://www.vulcanopontemilvio.com/logo_vulcano.png" />
-      </Helmet>
+      </Seo>
 
       <div className="menu-page__inner">
         <header className="menu-page__intro">

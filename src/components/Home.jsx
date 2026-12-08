@@ -1,9 +1,13 @@
-import { Helmet } from 'react-helmet-async'
+import Seo from './Seo'
 import Hero from './Hero'
 import EveningBand from './EveningBand'
 import Contact from './Contact'
 import StructuredData from './StructuredData'
 import { ILLUSTRAZIONI } from '../data/illustrazioni'
+
+const META_TITLE = 'Vulcano Ponte Milvio | Cucina, Cocktail Bar ed Eventi a Roma'
+const META_DESCRIPTION =
+  'Vulcano, Dinner to Club a Ponte Milvio: cucina mediterranea con pizza, terrazza, cocktail bar, eventi privati e DJ set nel weekend a Roma nord.'
 
 const DJ_LINKS = [
   { name: 'Federico Kay', href: 'https://www.instagram.com/federico.kay' },
@@ -23,14 +27,7 @@ function Dj({ index }) {
 export default function Home() {
   return (
     <>
-      <Helmet>
-        <title>VULCANO - Dinner to Club | Ponte Milvio Roma</title>
-        <meta
-          name="description"
-          content="VULCANO - Dinner to Club. Cucina Mediterranea, ampia Terrazza a Ponte Milvio, Cocktail Bar e DJ Set. Il luogo ideale per aperitivo, cena e dopocena a Roma."
-        />
-        <link rel="canonical" href="https://www.vulcanopontemilvio.com/" />
-      </Helmet>
+      <Seo path="/" title={META_TITLE} description={META_DESCRIPTION} />
       <StructuredData />
       <Hero />
 

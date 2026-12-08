@@ -1,6 +1,9 @@
 // Dati di contatto e orari: unica fonte per header, footer, sezione Prenota,
 // /info e JSON-LD. Per cambiare gli orari basta modificare HOURS.
 
+export const SITE_URL = 'https://www.vulcanopontemilvio.com'
+export const SITE_NAME = 'Vulcano Ponte Milvio'
+
 export const ADDRESS = {
   street: 'Via Flaminia, 479',
   postalCode: '00191',

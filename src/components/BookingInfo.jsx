@@ -1,6 +1,10 @@
-import { Helmet } from 'react-helmet-async'
+import Seo from './Seo'
 import { HOURS, WHATSAPP_URL, formatHours } from '../data/site'
 import './BookingInfo.css'
+
+const META_TITLE = 'Orari, Prenotazioni e Dress Code | Vulcano Ponte Milvio'
+const META_DESCRIPTION =
+  'Orari di apertura, prenotazioni su WhatsApp, dress code e policy di ingresso di Vulcano. Come arrivare in Via Flaminia 479, a Ponte Milvio, Roma nord.'
 
 function InfoBlock({ id, title, children }) {
     return (
@@ -14,14 +18,7 @@ function InfoBlock({ id, title, children }) {
 export default function BookingInfo() {
     return (
         <div className="info">
-            <Helmet>
-                <title>Info & Policy | VULCANO Ponte Milvio</title>
-                <meta
-                    name="description"
-                    content="Leggi le policy di ingresso, dress code e informazioni sulle prenotazioni di VULCANO. Un ambiente selezionato per un'esperienza esclusiva a Roma."
-                />
-                <link rel="canonical" href="https://www.vulcanopontemilvio.com/info" />
-            </Helmet>
+            <Seo path="/info" title={META_TITLE} description={META_DESCRIPTION} />
 
             <div className="info__inner">
                 <header className="info__intro">
