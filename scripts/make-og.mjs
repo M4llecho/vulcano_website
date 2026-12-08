@@ -13,7 +13,7 @@ const CREMA = '#FBEED9'
 const FRAME_AT = '2.5' // secondi: il momento in cui la lava è più visibile
 
 const frame = path.join(tmpdir(), 'vulcano-og-frame.png')
-execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', FRAME_AT, '-i', 'public/VULCANO_ERUPTION.mp4', '-frames:v', '1', frame])
+execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', FRAME_AT, '-i', 'design-handoff/VULCANO_ERUPTION.mp4', '-frames:v', '1', frame])
 
 // Logo e scritta con i loro colori (rosso lava e oro), come nell'hero
 const svg = (file, width) => sharp(file, { density: 300 }).resize({ width }).png().toBuffer()

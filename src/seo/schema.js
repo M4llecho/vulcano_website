@@ -23,8 +23,8 @@ export function restaurant() {
     description:
       'Dinner to Club a Ponte Milvio: cucina mediterranea con pizza, terrazza, cocktail bar, eventi privati e DJ set nel weekend a Roma nord.',
     url: `${SITE_URL}/`,
-    logo: `${SITE_URL}/logo_vulcano.png`,
-    image: [`${SITE_URL}/og/vulcano-og.jpg`, `${SITE_URL}/logo_vulcano.png`],
+    logo: `${SITE_URL}/icons/logo-512.png`,
+    image: [`${SITE_URL}/og/vulcano-og.jpg`, `${SITE_URL}/icons/logo-512.png`],
     telephone: PHONES[0].tel,
     priceRange: '€€',
     address: {

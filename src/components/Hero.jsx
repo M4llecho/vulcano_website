@@ -2,10 +2,11 @@ import { useEffect, useRef } from 'react'
 import SectionLink from './SectionLink'
 import './Hero.css'
 
-// TODO: passare a /video/vulcano-hero.mp4 (compresso) e /video/hero-poster.webp
-// appena generati con ffmpeg.
-const VIDEO_SRC = '/VULCANO_ERUPTION.mp4'
-const POSTER_SRC = undefined
+// Video compresso e primo fotogramma come poster (scripts/make-media.mjs): il
+// poster compare subito ed è l'elemento LCP della home, il video parte sopra.
+// Il poster è precaricato da Home.jsx.
+export const VIDEO_SRC = '/video/vulcano-hero.mp4'
+export const POSTER_SRC = '/video/hero-poster.webp'
 
 export default function Hero() {
   const videoRef = useRef(null)

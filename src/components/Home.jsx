@@ -1,5 +1,5 @@
 import Seo from './Seo'
-import Hero from './Hero'
+import Hero, { POSTER_SRC } from './Hero'
 import EveningBand from './EveningBand'
 import Contact from './Contact'
 import { ILLUSTRAZIONI } from '../data/illustrazioni'
@@ -26,7 +26,9 @@ function Dj({ index }) {
 export default function Home() {
   return (
     <>
-      <Seo path="/" title={META_TITLE} description={META_DESCRIPTION} />
+      <Seo path="/" title={META_TITLE} description={META_DESCRIPTION}>
+        <link rel="preload" as="image" href={POSTER_SRC} type="image/webp" fetchpriority="high" />
+      </Seo>
       <Hero />
 
       <EveningBand
