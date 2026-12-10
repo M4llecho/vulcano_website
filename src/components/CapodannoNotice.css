@@ -1,0 +1,171 @@
+/* Notifica di Capodanno (CapodannoNotice.jsx): colori e font dei menù */
+
+/* Banner: striscia in cima, sopra l'header. Lo spazio lo riserva il padding
+   del body, attivato prima del primo paint (script inline in vite.config.js):
+   il banner lo occupa quando arriva, senza spostare nulla. Scorre via con la
+   pagina. */
+:root {
+  --capodanno-banner-h: 40px;
+}
+
+html[data-capodanno='banner'] body {
+  padding-top: var(--capodanno-banner-h);
+}
+
+/* Header assoluto sopra il video della home: scende sotto il banner */
+html[data-capodanno='banner'] .site-header--overlay {
+  top: var(--capodanno-banner-h);
+}
+
+.capodanno-banner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--capodanno-banner-h);
+  padding: 0 44px;
+  background: var(--bordeaux);
+  color: var(--carta);
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.capodanno-banner__link {
+  max-height: 100%;
+  overflow: hidden;
+  text-align: center;
+  text-decoration: none;
+}
+
+.capodanno-banner__link span {
+  white-space: nowrap;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.capodanno-banner__link:hover span {
+  text-decoration-thickness: 2px;
+}
+
+.capodanno-banner__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.capodanno-banner a:focus-visible,
+.capodanno-banner button:focus-visible {
+  outline-color: var(--carta);
+  outline-offset: -3px;
+}
+
+@media (max-width: 760px) {
+  /* su due righe */
+  :root {
+    --capodanno-banner-h: 52px;
+  }
+
+  .capodanno-banner {
+    padding: 0 44px 0 16px;
+    font-size: 12.5px;
+  }
+}
+
+/* Pop-up della prima visita */
+.capodanno-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(38, 34, 29, 0.6);
+  animation: capodanno-fade 0.2s ease-out;
+}
+
+.capodanno-popup__dialog {
+  position: relative;
+  width: min(420px, 100%);
+  padding: 40px 28px 32px;
+  border-radius: 14px;
+  background: var(--carta);
+  color: var(--inchiostro);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  text-align: center;
+}
+
+.capodanno-popup__close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--inchiostro);
+  cursor: pointer;
+}
+
+.capodanno-popup__close:hover {
+  color: var(--bordeaux);
+}
+
+.capodanno-popup__title {
+  margin: 0;
+  font-family: 'Sacramento', cursive;
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1.05;
+  letter-spacing: 0;
+  color: var(--bordeaux);
+}
+
+.capodanno-popup__text {
+  margin: 14px 0 24px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.capodanno-popup__cta {
+  background: var(--bordeaux);
+  color: var(--carta);
+}
+
+.capodanno-popup__dialog:focus {
+  outline: none;
+}
+
+.capodanno-popup a:focus-visible,
+.capodanno-popup button:focus-visible {
+  outline-color: var(--bordeaux);
+}
+
+@keyframes capodanno-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capodanno-popup {
+    animation: none;
+  }
+}

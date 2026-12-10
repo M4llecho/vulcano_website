@@ -12,6 +12,7 @@ import NotFound from './components/NotFound'
 import SiteHeader from './components/SiteHeader'
 import SiteFooter from './components/SiteFooter'
 import CookieBanner from './components/CookieBanner'
+import CapodannoNotice from './components/CapodannoNotice'
 import './App.css'
 
 // Come nel vecchio sito: a ogni cambio pagina si torna in cima, e il resto
@@ -62,6 +63,7 @@ export function AppRoutes() {
       </main>
       <SiteFooter />
       <CookieBanner />
+      <CapodannoNotice />
     </>
   )
 }

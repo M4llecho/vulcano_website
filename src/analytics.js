@@ -9,6 +9,8 @@ import { GA_MEASUREMENT_ID, PRIVACY_URL, UMAMI_WEBSITE_ID, UMAMI_SCRIPT_URL } fr
 
 const STORAGE_KEY = 'vulcano-cookie-consent' // 'granted' | 'denied'
 export const OPEN_PREFERENCES_EVENT = 'vulcano:cookie-preferences'
+// Emesso a ogni scelta nel banner cookie (il pop-up di Capodanno aspetta questa)
+export const COOKIE_CHOICE_EVENT = 'vulcano:cookie-choice'
 
 export const analyticsEnabled = Boolean(GA_MEASUREMENT_ID && PRIVACY_URL) && !import.meta.env.DEV
 
@@ -82,6 +84,7 @@ export function setConsent(granted) {
   } catch {
     // storage non disponibile: la scelta vale solo per questa visita
   }
+  window.dispatchEvent(new Event(COOKIE_CHOICE_EVENT))
   if (granted) {
     load()
     trackPageView()
