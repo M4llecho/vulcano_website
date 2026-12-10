@@ -37,11 +37,18 @@ function write(storage, key) {
   }
 }
 
+// Pop-up chiuso in questo caricamento della pagina: niente banner fino al
+// prossimo atterraggio (ricarica, nuovo link, nuova scheda). Vive in memoria,
+// non in sessionStorage: la scheda tiene sessionStorage anche quando si torna
+// sul sito più tardi, e il banner non ricomparirebbe più.
+let popupClosedThisLoad = false
+
 function modeFor(pathname, cookieChosen) {
   const path = pathname.replace(/\/+$/, '') || '/'
   if (!isCapodannoActive() || NOTICE_EXCLUDED_PATHS.includes(path)) return null
   if (read(localStorage, SEEN_KEY) !== '1') return cookieChosen ? 'popup' : null
-  return read(sessionStorage, BANNER_CLOSED_KEY) ? null : 'banner'
+  if (popupClosedThisLoad || read(sessionStorage, BANNER_CLOSED_KEY)) return null
+  return 'banner'
 }
 
 function CloseIcon() {
@@ -172,8 +179,7 @@ export default function CapodannoNotice() {
 
   const closePopup = useRef((how) => {
     write(localStorage, SEEN_KEY)
-    // in questa visita niente banner dopo il pop-up: torna dalla prossima
-    write(sessionStorage, BANNER_CLOSED_KEY)
+    popupClosedThisLoad = true
     track('capodanno_popup', { action: how })
     setMode(null)
   }).current
