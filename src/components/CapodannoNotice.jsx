@@ -112,10 +112,10 @@ function Popup({ onClose }) {
           alt=""
         />
         <h2 id="capodanno-popup-title" className="capodanno-popup__title">
-          Capodanno 2027
+          Capodanno 2027 da Vulcano
         </h2>
         <p id="capodanno-popup-text" className="capodanno-popup__text">
-          DJ set · €100 a persona
+          Cenone alle 21, DJ set fino a notte fonda, brindisi di mezzanotte. Posti limitati.
         </p>
         <Link to={CAPODANNO_PATH} className="pill capodanno-popup__cta" onClick={() => onClose('cta')}>
           Scopri e prenota
