@@ -59,6 +59,70 @@
   align-items: start;
 }
 
+/* Capodanno 2027: card in evidenza, carta e bordeaux come /capodanno */
+.events__capodanno {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  align-items: center;
+  gap: 32px;
+  max-width: 760px;
+  margin: 0 auto 72px;
+  padding: 28px 36px;
+  border: 1px solid var(--bordeaux);
+  border-radius: 14px;
+  background: var(--carta);
+  color: var(--inchiostro);
+}
+
+.events__capodanno-img {
+  width: 100%;
+  height: auto;
+}
+
+.events__capodanno-body p {
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.events__capodanno-body .events__capodanno-kicker {
+  margin: 0;
+  font-family: 'Sacramento', cursive;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--bordeaux);
+}
+
+.events__capodanno-title {
+  margin: 4px 0 12px;
+  font-family: var(--font-headline);
+  font-weight: 400;
+  font-size: 34px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--bordeaux);
+}
+
+.events__capodanno-cta {
+  background: var(--bordeaux);
+  color: var(--carta);
+}
+
+@media (max-width: 760px) {
+  .events__capodanno {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 48px;
+    padding: 24px 20px 28px;
+    text-align: center;
+  }
+
+  .events__capodanno-img {
+    width: 160px;
+    margin: 0 auto;
+  }
+}
+
 .events__group-title {
   margin: 0;
   font-family: var(--font-headline);

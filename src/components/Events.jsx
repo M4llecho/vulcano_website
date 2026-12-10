@@ -1,8 +1,11 @@
+import { Link } from 'react-router-dom'
 import Seo from './Seo'
 import { FORMULE } from '../data/formule-eventi'
 import { OCCASIONI, FAQ, eventWhatsappUrl } from '../data/eventi'
 import { restaurantWithOffers, eventServices, faqPage } from '../seo/schema'
 import { track } from '../analytics'
+import { CAPODANNO_PATH } from '../data/capodanno'
+import { ILLUSTRAZIONI } from '../data/illustrazioni'
 import './Events.css'
 
 const META_TITLE = 'Feste di Laurea, Aziendali e Private | Vulcano Ponte Milvio'
@@ -61,6 +64,33 @@ export default function Events() {
                         Le formule sono applicabili solo per tavoli{NBSP}da{NBSP}8+{NBSP}persone.
                     </p>
                 </header>
+
+                {/* Capodanno 2027: statico nel prerender, da togliere a gennaio */}
+                <section className="events__capodanno" aria-labelledby="capodanno-title">
+                    <img
+                        className="events__capodanno-img"
+                        src={ILLUSTRAZIONI.ballerini.src}
+                        width={ILLUSTRAZIONI.ballerini.width}
+                        height={ILLUSTRAZIONI.ballerini.height}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                    />
+                    <div className="events__capodanno-body">
+                        <p className="events__capodanno-kicker">Cenone · 31 dicembre</p>
+                        <h2 id="capodanno-title" className="events__capodanno-title">Capodanno 2027</h2>
+                        <p>
+                            Cenone alle 21, brindisi di mezzanotte e DJ set fino a notte fonda. €100{NBSP}a{NBSP}persona, posti limitati.
+                        </p>
+                        <Link
+                            to={CAPODANNO_PATH}
+                            className="pill events__capodanno-cta"
+                            onClick={() => track('capodanno_events_card')}
+                        >
+                            Scopri il Capodanno
+                        </Link>
+                    </div>
+                </section>
 
                 <div className="events__groups">
                     {FORMULE.map((gruppo) => (
