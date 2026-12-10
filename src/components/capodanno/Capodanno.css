@@ -1,0 +1,117 @@
+/* /capodanno: aggiunte allo stile dei menù (food/MenuPage.css) */
+.capodanno__lead {
+  max-width: 52ch;
+  margin: 8px auto 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Tre info in evidenza */
+.capodanno__info {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 720px;
+  margin: 36px auto 48px;
+  border-top: 1px solid var(--menu-line);
+  border-bottom: 1px solid var(--menu-line);
+}
+
+.capodanno__info li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 18px 12px;
+  text-align: center;
+}
+
+.capodanno__info li + li {
+  border-left: 1px solid var(--menu-line);
+}
+
+.capodanno__info strong {
+  font-family: var(--menu-script);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.1;
+  color: var(--bordeaux);
+}
+
+.capodanno__info span {
+  font-size: 13px;
+  color: var(--menu-muted);
+}
+
+/* Menù in una colonna centrata */
+.capodanno__menu {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* Prezzo e prenotazione */
+.capodanno__footer {
+  max-width: 520px;
+  margin: 48px auto 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--menu-line);
+  text-align: center;
+}
+
+.capodanno__included {
+  margin: 0;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--menu-muted);
+}
+
+.capodanno__price {
+  margin: 10px 0 24px;
+  font-family: var(--menu-script);
+  font-size: 52px;
+  line-height: 1;
+  color: var(--bordeaux);
+}
+
+.capodanno__limited {
+  margin: 0 0 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.capodanno__cta {
+  background: var(--bordeaux);
+  color: var(--carta);
+}
+
+.capodanno__phone {
+  margin: 16px 0 0;
+  font-size: 14px;
+}
+
+.capodanno__phone a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .capodanno__info {
+    grid-template-columns: 1fr;
+    margin: 28px auto 40px;
+  }
+
+  .capodanno__info li + li {
+    border-left: 0;
+    border-top: 1px solid var(--menu-line);
+  }
+
+  .capodanno__info li {
+    padding: 14px 12px;
+  }
+}

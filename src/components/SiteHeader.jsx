@@ -11,7 +11,7 @@ const LINKS = [
 ]
 
 // overlay: sopra il video della home · light: pagine menu · dark: altre pagine
-const MENU_PAGES = ['/food', '/cocktails']
+const MENU_PAGES = ['/food', '/cocktails', '/capodanno']
 const CREAM_PAGES = ['/events', '/info', '/privacy']
 
 function variantFor(pathname) {

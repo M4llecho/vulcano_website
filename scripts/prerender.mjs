@@ -29,6 +29,7 @@ const SITE_URL = 'https://www.vulcanopontemilvio.com'
 const ROUTES = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },
   { path: '/events', priority: '0.9', changefreq: 'weekly' },
+  { path: '/capodanno', priority: '0.8', changefreq: 'weekly' },
   { path: '/food', priority: '0.8', changefreq: 'monthly' },
   { path: '/cocktails', priority: '0.8', changefreq: 'monthly' },
   { path: '/info', priority: '0.7', changefreq: 'monthly' },
