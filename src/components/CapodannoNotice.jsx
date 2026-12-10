@@ -7,6 +7,7 @@ import {
   SEEN_KEY,
   isCapodannoActive,
 } from '../data/capodanno'
+import { ILLUSTRAZIONI } from '../data/illustrazioni'
 import { COOKIE_CHOICE_EVENT, analyticsEnabled, storedConsent, track } from '../analytics'
 import './CapodannoNotice.css'
 
@@ -103,11 +104,18 @@ function Popup({ onClose }) {
         <button type="button" className="capodanno-popup__close" aria-label="Chiudi" onClick={() => onClose('x')}>
           <CloseIcon />
         </button>
+        <img
+          className="capodanno-popup__img"
+          src={ILLUSTRAZIONI.ballerini.src}
+          width={ILLUSTRAZIONI.ballerini.width}
+          height={ILLUSTRAZIONI.ballerini.height}
+          alt=""
+        />
         <h2 id="capodanno-popup-title" className="capodanno-popup__title">
-          Capodanno 2027 da Vulcano
+          Capodanno 2027
         </h2>
         <p id="capodanno-popup-text" className="capodanno-popup__text">
-          Cenone alle 21, DJ set fino a notte fonda, brindisi di mezzanotte. Posti limitati.
+          DJ set · €100 a persona
         </p>
         <Link to={CAPODANNO_PATH} className="pill capodanno-popup__cta" onClick={() => onClose('cta')}>
           Scopri e prenota
