@@ -10,7 +10,7 @@ export const eventWhatsappUrl = (occasione) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     occasione
       ? `Ciao, vorrei organizzare ${occasione} da Vulcano.`
-      : 'Ciao, vorrei organizzare un evento presso Vulcano.'
+      : 'Ciao, vorrei organizzare un evento da Vulcano.'
   )}`
 
 export const OCCASIONI = [

@@ -19,7 +19,7 @@ export const BANNER_CLOSED_KEY = 'vulcano_capodanno_banner_closed'
 export const NOTICE_EXCLUDED_PATHS = [CAPODANNO_PATH, '/afterdinner']
 
 export const WHATSAPP_URL =
-  'https://wa.me/393514072720?text=Ciao!%20Vorrei%20prenotare%20un%20tavolo%20per%20il%20Capodanno%20al%20Vulcano.'
+  'https://wa.me/393514072720?text=Ciao!%20Vorrei%20prenotare%20un%20tavolo%20per%20il%20Capodanno%20da%20Vulcano.'
 export const PHONE = { label: '351 407 2720', tel: '+393514072720' }
 
 export const INFO = [
