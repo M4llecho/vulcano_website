@@ -115,7 +115,7 @@ function Popup({ onClose }) {
           Capodanno 2027 da Vulcano
         </h2>
         <p id="capodanno-popup-text" className="capodanno-popup__text">
-          Cenone alle 21, DJ set fino a notte fonda, brindisi di mezzanotte. Posti limitati.
+          {'Cenone di Capodanno con DJ\u00a0set fino a notte fonda.'}
         </p>
         <Link to={CAPODANNO_PATH} className="pill capodanno-popup__cta" onClick={() => onClose('cta')}>
           Scopri e prenota
