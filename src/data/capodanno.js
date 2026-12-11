@@ -15,8 +15,11 @@ export const SEEN_KEY = 'vulcano_capodanno_seen'
 // sessionStorage: banner chiuso con la X in questa visita
 export const BANNER_CLOSED_KEY = 'vulcano_capodanno_banner_closed'
 
-// Pagine senza notifica: la pagina dell'evento e il menu da QR al tavolo
-export const NOTICE_EXCLUDED_PATHS = [CAPODANNO_PATH, '/afterdinner']
+// Pagine senza notifica: la pagina dell'evento
+export const NOTICE_EXCLUDED_PATHS = [CAPODANNO_PATH]
+// Pagine con il solo banner, mai il pop-up, anche a chi non l'ha mai visto:
+// il menu da QR al tavolo
+export const BANNER_ONLY_PATHS = ['/afterdinner']
 
 export const WHATSAPP_URL =
   'https://wa.me/393514072720?text=Ciao!%20Vorrei%20prenotare%20un%20tavolo%20per%20il%20Capodanno%20da%20Vulcano.'

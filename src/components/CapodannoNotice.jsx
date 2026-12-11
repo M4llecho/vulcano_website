@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import {
   BANNER_CLOSED_KEY,
+  BANNER_ONLY_PATHS,
   CAPODANNO_PATH,
   NOTICE_EXCLUDED_PATHS,
   SEEN_KEY,
@@ -14,7 +15,8 @@ import './CapodannoNotice.css'
 // Notifica di Capodanno, fino al 31/12/2026 (src/data/capodanno.js):
 // - prima visita: pop-up, dopo la scelta nel banner cookie (mai due finestre);
 // - visite successive: banner in cima, chiudibile per la sessione.
-// Mai su /capodanno e /afterdinner. Si decide solo nel browser, mai nel
+// Mai su /capodanno; su /afterdinner (menu da QR) solo il banner, da subito,
+// senza pop-up. Si decide solo nel browser, mai nel
 // prerender. Lo spazio del banner lo riserva prima del primo paint lo script
 // inline di vite.config.js (attributo data-capodanno su <html>): qui
 // l'attributo si tiene allineato a quello che si mostra.
@@ -46,7 +48,8 @@ let popupClosedThisLoad = false
 function modeFor(pathname, cookieChosen) {
   const path = pathname.replace(/\/+$/, '') || '/'
   if (!isCapodannoActive() || NOTICE_EXCLUDED_PATHS.includes(path)) return null
-  if (read(localStorage, SEEN_KEY) !== '1') return cookieChosen ? 'popup' : null
+  const bannerOnly = BANNER_ONLY_PATHS.includes(path)
+  if (!bannerOnly && read(localStorage, SEEN_KEY) !== '1') return cookieChosen ? 'popup' : null
   if (popupClosedThisLoad || read(sessionStorage, BANNER_CLOSED_KEY)) return null
   return 'banner'
 }
