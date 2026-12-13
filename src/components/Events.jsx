@@ -80,7 +80,7 @@ export default function Events() {
                         <p className="events__capodanno-kicker">Cenone · 31 dicembre</p>
                         <h2 id="capodanno-title" className="events__capodanno-title">Capodanno 2027</h2>
                         <p>
-                            Cenone alle 21, brindisi di mezzanotte e DJ set fino a notte fonda. €100{NBSP}a{NBSP}persona, posti limitati.
+                            Cenone alle 21, brindisi di mezzanotte e DJ set fino a notte fonda. €120{NBSP}a{NBSP}persona, posti limitati.
                         </p>
                         <Link
                             to={CAPODANNO_PATH}

@@ -8,7 +8,7 @@ import './capodanno/Capodanno.css'
 
 const META_TITLE = 'Capodanno 2027 a Ponte Milvio — Cenone e DJ set | Vulcano'
 const META_DESCRIPTION =
-  'Capodanno 2027 da Vulcano, Ponte Milvio: cenone alle 21, brindisi di mezzanotte e DJ set fino a notte fonda. €100 a persona, posti limitati — prenota.'
+  'Capodanno 2027 da Vulcano, Ponte Milvio: cenone alle 21, brindisi di mezzanotte e DJ set fino a notte fonda. €120 a persona, posti limitati — prenota.'
 
 // Pagina evento nello stile dei menù (/food): carta, bordeaux, Sacramento e
 // Courier. Niente schema Event: solo ristorante e breadcrumb, come le altre.
@@ -54,7 +54,7 @@ export default function Capodanno() {
 
         <footer className="capodanno__footer">
           <p className="capodanno__included">Una bottiglia di vino ogni due persone</p>
-          <p className="capodanno__price">€100 a persona</p>
+          <p className="capodanno__price">€120 a persona</p>
           <p className="capodanno__limited">Posti limitati · prenotazione obbligatoria</p>
           <a
             href={WHATSAPP_URL}
