@@ -10,8 +10,6 @@ const META_TITLE = 'Menù: Cucina Mediterranea e Pizza a Ponte Milvio | Vulcano'
 const META_DESCRIPTION =
   'Il menù di Vulcano a Ponte Milvio: antipasti, primi, secondi e la nostra pizza, la pinsa romana. Cucina mediterranea in sala o in terrazza, a Roma nord.'
 
-const PDF_URL = '/menu/Menu_Vulcano_La_Cena.pdf'
-
 const sections = [...menu.columns.left, ...menu.columns.right].filter((b) => b.id)
 
 function Illustration({ name }) {
@@ -84,9 +82,6 @@ export default function Food() {
 
         <footer className="menu-page__footer">
           <p className="menu-page__service">I prezzi sono in euro; il servizio è di 3 euro a persona.</p>
-          <a href={PDF_URL} download className="menu-page__pdf">
-            Scarica il menu in PDF
-          </a>
         </footer>
       </div>
     </div>

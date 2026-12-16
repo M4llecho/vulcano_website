@@ -31,9 +31,3 @@ for (const svg of await readdir(`${HANDOFF}/assets/allergeni`)) {
 }
 console.log('allergeni copiati')
 
-await mkdir('public/menu', { recursive: true })
-await copyFile(
-  `${HANDOFF}/riferimenti/Menu_Vulcano_La_Cena_A4.pdf`,
-  'public/menu/Menu_Vulcano_La_Cena.pdf'
-)
-console.log('PDF copiato')

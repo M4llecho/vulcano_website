@@ -279,15 +279,6 @@
   color: var(--menu-muted);
 }
 
-.menu-page__pdf {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: 14px;
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-
 @media (max-width: 760px) {
   .menu-page__inner {
     padding-top: 40px;
