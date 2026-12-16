@@ -5,23 +5,26 @@
         "id": "antipasti",
         "title": "Antipasti",
         "items": [
-          { "name": "Tuna Tartare", "desc": "stracciatella, datterino, olive e basilico", "price": "18", "allergens": ["pesce", "latte"] },
+          { "name": "Focaccia", "desc": "olio, sale e rosmarino", "price": "5", "allergens": ["glutine"] },
           { "name": "Bruschetta mediterranea", "desc": "datterini, stracciatella e alici", "price": "8", "allergens": ["glutine", "latte", "pesce"] },
-          { "name": "Melanzana", "desc": "parmigiana e ristretto di datterino", "price": "10", "allergens": ["latte"] },
-          { "name": "Frittini", "desc": "da condividere", "price": "15", "allergens": ["glutine", "latte", "uova"] },
-          { "name": "Beef Sando", "desc": "pane tostato, tartare di manzo e mayo al limone", "price": "14", "allergens": ["glutine", "uova", "senape"] },
-          { "name": "Bellota", "desc": "pata negra con pan y tomate", "price": "28", "allergens": ["glutine"] }
+          { "name": "Carciofo", "desc": "alla romana", "price": "10", "allergens": [] },
+          { "name": "Prosciutto", "desc": "di Parma, 24 mesi", "price": "12", "allergens": [] },
+          { "name": "Bellota", "desc": "pata negra con pan y tomate", "price": "28", "allergens": ["glutine"] },
+          { "name": "Tuna Tartare", "desc": "stracciatella, datterino, olive e basilico", "price": "18", "allergens": ["pesce", "latte"] },
+          { "name": "Beef Tartare", "desc": "chips di carciofi", "price": "18", "allergens": ["uova"] },
+          { "name": "Frittini", "desc": "da condividere", "price": "15", "allergens": ["glutine", "latte", "uova"] }
         ]
       },
       {
         "id": "primi",
         "title": "Primi",
+        "note": "Su richiesta, pasta senza glutine",
         "items": [
-          { "name": "Tagliolini al tartufo", "price": "20", "allergens": ["glutine", "uova", "latte"] },
-          { "name": "Raviolo Cacio e Pepe", "desc": "tartare di gambero rosso e carciofi", "price": "20", "allergens": ["glutine", "uova", "latte", "crostacei"] },
+          { "name": "Tagliolino al tartufo", "price": "20", "allergens": ["glutine", "uova", "latte"] },
+          { "name": "Tonnarello con carciofi", "desc": "guanciale croccante e pecorino", "price": "16", "allergens": ["glutine", "uova", "latte"] },
           { "name": "Agnolotto di Carne", "desc": "burro e salvia", "price": "17", "allergens": ["glutine", "uova", "latte"] },
-          { "name": "Amatriciana", "desc": "pacchero", "price": "15", "allergens": ["glutine", "latte"] },
-          { "name": "Carbonara", "desc": "pacchero", "price": "15", "allergens": ["glutine", "uova", "latte"] }
+          { "name": "Amatriciana", "desc": "rigatone", "price": "15", "allergens": ["glutine", "latte"] },
+          { "name": "Carbonara", "desc": "rigatone", "price": "15", "allergens": ["glutine", "uova", "latte"] }
         ]
       },
       { "illustration": "cameriere" },
@@ -29,11 +32,10 @@
         "id": "secondi",
         "title": "Secondi",
         "items": [
-          { "name": "Tataki di tonno", "desc": "in crosta di sesamo con verdurine wok", "price": "19", "allergens": ["pesce", "sesamo"] },
+          { "name": "Tataki di tonno", "desc": "in crosta di sesamo con verdurine al forno", "price": "19", "allergens": ["pesce", "sesamo"] },
           { "name": "Tagliata di manzo", "desc": "con patate fritte", "price": "24", "allergens": [] },
           { "name": "Straccetti di manzo", "desc": "rucola e datterini", "price": "18", "allergens": [] },
-          { "name": "Pollo teriyaki", "desc": "con cicorietta ripassata", "price": "16", "allergens": ["soia", "glutine"] },
-          { "name": "Polpo rosticciato", "desc": "patata viola, mayo al lime e lamponi", "price": "24", "allergens": ["molluschi"] }
+          { "name": "Pollo teriyaki", "desc": "con cicorietta ripassata", "price": "16", "allergens": ["soia", "glutine"] }
         ]
       },
       { "illustration": "leone" }
@@ -42,6 +44,7 @@
       {
         "id": "pinse",
         "title": "Pinse",
+        "note": "Su richiesta, impasto senza glutine · supplemento 2 €",
         "items": [
           { "name": "Margherita", "price": "12", "allergens": ["glutine", "latte"] },
           { "name": "Orto", "desc": "fiordilatte e verdure di stagione", "price": "15", "allergens": ["glutine", "latte"] },
@@ -49,7 +52,7 @@
           { "name": "Crudo", "desc": "fiordilatte, rughetta, prosciutto crudo e pomodori secchi", "price": "16", "allergens": ["glutine", "latte"] },
           { "name": "Marinara", "desc": "pomodoro, burrata e alici", "price": "15", "allergens": ["glutine", "latte", "pesce"] },
           { "name": "Diavola", "desc": "pomodoro, fiordilatte e salame piccante", "price": "15", "allergens": ["glutine", "latte"] },
-          { "name": "Wurstel", "desc": "fiordilatte, wurstel e patatine", "price": "14", "allergens": ["glutine", "latte"] }
+          { "name": "Wurstel", "desc": "pomodoro, fiordilatte, wurstel e patatine", "price": "14", "allergens": ["glutine", "latte"] }
         ]
       },
       {
@@ -58,7 +61,7 @@
         "flatPrice": "6",
         "items": [
           { "name": "Cicoria", "desc": "ripassata", "allergens": [] },
-          { "name": "Verdurine wok", "allergens": [] },
+          { "name": "Verdurine al forno", "allergens": [] },
           { "name": "Patate fritte", "allergens": [] }
         ]
       },
@@ -69,7 +72,8 @@
         "items": [
           { "name": "Tiramisù", "allergens": ["glutine", "uova", "latte"] },
           { "name": "Sbriciolata", "desc": "con crema pasticciera", "allergens": ["glutine", "uova", "latte"] },
-          { "name": "Cheesecake del giorno", "allergens": ["glutine", "latte", "uova"] }
+          { "name": "Cheesecake del giorno", "allergens": ["glutine", "latte", "uova"] },
+          { "name": "Crema catalana", "desc": "flambé", "allergens": ["uova", "latte"] }
         ]
       },
       {
