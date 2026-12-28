@@ -8,7 +8,7 @@ export const FORMULE = [
       {
         includes: [
           'Cocktail classico',
-          'Frittini, bruschettine o lingotto di parmigiana a scelta',
+          '1 a scelta tra frittini, bruschettine o lingotto di parmigiana',
           '1 pinsa da condividere in 2',
           'Acqua e servizio',
         ],
