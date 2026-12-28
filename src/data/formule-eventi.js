@@ -5,8 +5,15 @@ export const FORMULE = [
     id: 'apericena',
     title: 'Apericena',
     items: [
-      { includes: ['Cocktail classico o calice di vino', 'Frittini misti', 'Degustazione di pizza'], price: 20 },
-      { includes: ['Cocktail classico o calice di vino', 'Tagliere misto', 'Degustazione di pizza'], price: 25 },
+      {
+        includes: [
+          'Cocktail classico',
+          'Frittini, bruschettine o lingotto di parmigiana a scelta',
+          '1 pinsa da condividere in 2',
+          'Acqua e servizio',
+        ],
+        price: 25,
+      },
     ],
   },
   {

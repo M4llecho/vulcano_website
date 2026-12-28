@@ -19,7 +19,7 @@ export const OCCASIONI = [
     title: 'Feste di laurea',
     service: 'Feste di laurea',
     text:
-      "Dalla proclamazione al brindisi: per la festa di laurea puoi cominciare con l'apericena, tra frittini e degustazione di pizza, oppure raggiungerci dopo cena con bollicine e servizio torta. Le formule valgono dai tavoli da 8 persone in su; per gruppi più numerosi organizziamo insieme spazi e menù.",
+      "Dalla proclamazione al brindisi: per la festa di laurea puoi cominciare con l'apericena, con un cocktail, uno sfizio a scelta e la pinsa da condividere, oppure raggiungerci dopo cena con bollicine e servizio torta. Le formule valgono dai tavoli da 8 persone in su; per gruppi più numerosi organizziamo insieme spazi e menù.",
     whatsapp: 'una festa di laurea',
   },
   {
@@ -67,7 +67,7 @@ export const OCCASIONI = [
 export const FAQ = [
   {
     q: 'Si possono organizzare feste di laurea da Vulcano?',
-    a: "Sì. Per le lauree proponiamo formule di apericena e dopocena da 20€ a persona, valide per tavoli da 8 persone in su. Per gruppi più grandi o per un menù dedicato scrivici su WhatsApp con la data e il numero di ospiti.",
+    a: "Sì. Per le lauree proponiamo l'apericena a 25€ a persona e formule dopocena da 20€, valide per tavoli da 8 persone in su. Per gruppi più grandi o per un menù dedicato scrivici su WhatsApp con la data e il numero di ospiti.",
   },
   {
     q: 'Fate feste aziendali e feste private?',
