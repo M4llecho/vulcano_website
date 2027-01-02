@@ -12,9 +12,10 @@ const FUSO = 'Europe/Rome'
 const INIZIO_GIORNATA = '06:00'
 
 // Menù in evidenza su /menu: ognuno parte all'ora indicata e dura fino al
-// successivo (l'ultimo fino a fine giornata).
+// successivo (l'ultimo fino a fine giornata). Prima dell'apertura: La Cena.
 const EVIDENZA = [
-  { menu: 'apericena', da: '06:00' },
+  { menu: 'cena', da: '06:00' },
+  { menu: 'apericena', da: '18:30' },
   { menu: 'cena', da: '20:00' },
   { menu: 'dopocena', da: '22:30' },
 ]

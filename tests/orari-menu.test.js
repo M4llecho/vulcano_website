@@ -27,7 +27,12 @@ const CASI = [
   ['dom 03:00', '10', '03:00', 'dopocena', false, 'dopocena', false],
   ['lun 01:00', '11', '01:00', 'dopocena', false, 'dopocena', false],
   ['dom 05:59', '10', '05:59', 'dopocena', false, 'dopocena', false],
-  ['dom 06:00', '10', '06:00', 'apericena', true, 'cena', false],
+  ['dom 06:00', '10', '06:00', 'cena', true, 'cena', false],
+  ['ven 18:29', '08', '18:29', 'cena', true, 'cena', false],
+  ['ven 18:30', '08', '18:30', 'apericena', true, 'cena', false],
+  ['ven 19:59', '08', '19:59', 'apericena', true, 'cena', false],
+  ['ven 20:00', '08', '20:00', 'cena', true, 'cena', false],
+  ['mar 18:30', '05', '18:30', 'apericena', true, 'cena', false],
 ]
 
 for (const [quando, giorno, ora, evidenza, apericenaVisibile, fasciaVini, cocktailNotte] of CASI) {

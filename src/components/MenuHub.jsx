@@ -42,9 +42,9 @@ export default function MenuHub() {
       <h1 className="copertina__titolo">I nostri menù</h1>
       <nav className="copertina__menu" aria-label="Menù">
         {adesso && (
-          <Link className="copertina__adesso" {...linkProps(adesso)}>
+          <Link className={`copertina__adesso copertina__adesso--${evidenza}`} {...linkProps(adesso)}>
             <span className="qr-nome">{adesso.label}</span>{' '}
-            <span className="copertina__etichetta">Adesso</span>
+            <span className="copertina__etichetta">Apri il menù</span>
             <span className={`copertina__figura copertina__figura--${evidenza}`} key={evidenza}>
               <img
                 src={illustrazione.src}

@@ -167,6 +167,11 @@ html[data-qr-tema='giorno'] body {
   color: var(--carta);
 }
 
+/* La "p" di Apericena scende sotto il nome: l'etichetta le lascia spazio */
+.copertina__adesso--apericena .copertina__etichetta {
+  margin-top: 28px;
+}
+
 .qr--notte .copertina__etichetta {
   margin: 8px 0 14px;
   background: var(--lava);
