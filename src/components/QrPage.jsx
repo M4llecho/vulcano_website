@@ -1,33 +1,42 @@
+import { useLayoutEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
-import './AfterDinner.css'
 import './MenuHub.css'
 
-// Cornice di /menu, /apericena e /vini: stile di /afterdinner, noindex.
+// Cornice di /menu, /apericena e /vini, noindex. Due temi (orari-menu.js):
+// "giorno" riprende /food, "notte" riprende /afterdinner.
 // Pagine raggiungibili solo dal QR: non linkarle dal resto del sito.
-export default function QrPage({ metaTitle, title, backLink = true, children }) {
+export default function QrPage({ tema, metaTitle, className = '', backLink = true, children }) {
+  // Sfondo del body, lo stesso impostato all'avvio da src/avvio-qr.js
+  useLayoutEffect(() => {
+    document.documentElement.dataset.qrTema = tema
+    return () => delete document.documentElement.dataset.qrTema
+  }, [tema])
+
   return (
-    <div className="afterdinner-page">
+    <div className={`qr qr--${tema} ${className}`}>
       <Helmet>
         <title>{`${metaTitle} | VULCANO`}</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
-      <header className="ad-header">
-        <img className="ad-header__logo" src="/logo_vulcano.svg" alt="" width="44" height="44" />
-        <p className="ad-header__brand">VULCANO</p>
-        <p className="ad-header__tagline">Dinner to Club</p>
-        <h1 className="ad-header__title qr-title">{title}</h1>
+      <header className="qr-marchio">
+        <img className="qr-marchio__logo" src="/logo_vulcano.svg" alt="" width="36" height="30" />
+        {tema === 'notte' ? (
+          <p className="qr-marchio__nome">VULCANO</p>
+        ) : (
+          <img src="/scritta_vulcano.svg" alt="VULCANO" width="112" height="11" />
+        )}
+        <p className="qr-marchio__tagline">Dinner to Club</p>
       </header>
 
-      <div className="qr-content">
-        {children}
-        {backLink && (
-          <p className="qr-content__back">
-            <Link to="/menu">Tutti i menù</Link>
-          </p>
-        )}
-      </div>
+      {children}
+
+      {backLink && (
+        <p className="qr-indietro">
+          <Link to="/menu">Tutti i menù</Link>
+        </p>
+      )}
     </div>
   )
 }

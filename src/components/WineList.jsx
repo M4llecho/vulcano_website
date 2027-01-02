@@ -3,13 +3,16 @@ import { Navigate } from 'react-router-dom'
 import { track } from '../analytics'
 import { VINI_ATTIVI, VINI_DOPOCENA } from '../data/orari-menu'
 import { VINI } from '../data/vini'
+import { dissolvi } from '../dissolvenza'
 import { useStatoMenu } from '../useStatoMenu'
 import QrPage from './QrPage'
 
 const CATEGORIE = [...new Set(VINI.map((v) => v.categoria))]
 
+const cambiaCarta = (_, applica) => dissolvi(applica)
+
 function Carta() {
-  const { fasciaVini } = useStatoMenu()
+  const { fasciaVini, tema } = useStatoMenu(cambiaCarta)
   const dopocena = fasciaVini === 'dopocena'
   const titolo = `Carta dei vini · ${dopocena ? 'Dopocena' : 'Cena'}`
 
@@ -20,22 +23,18 @@ function Carta() {
   }, [])
 
   return (
-    <QrPage metaTitle={titolo} title={titolo}>
-      {!dopocena && (
-        <p className="ad-panel__subtitle">Dalle {VINI_DOPOCENA} prezzi dopocena</p>
-      )}
+    <QrPage tema={tema} metaTitle={titolo} className="vini">
+      <h1 className="vini__titolo">{titolo}</h1>
+      {!dopocena && <p className="vini__avviso">Dalle {VINI_DOPOCENA} prezzi dopocena</p>}
       {CATEGORIE.map((categoria) => (
-        <section className="ad-group" key={categoria}>
-          <h2 className="ad-group__title">{categoria}</h2>
-          <ul className="ad-list">
+        <section className="vini__categoria" key={categoria}>
+          <h2>{categoria}</h2>
+          <ul>
             {VINI.filter((v) => v.categoria === categoria).map((v) => (
-              <li className="ad-item" key={`${v.cantina} ${v.nome}`}>
-                <div className="ad-item__row">
-                  <span className="ad-item__name">{v.nome}</span>
-                  <span className="ad-item__leader" aria-hidden="true" />
-                  <span className="ad-item__price">€ {dopocena ? v.prezzoDopocena : v.prezzoCena}</span>
-                </div>
-                <p className="ad-item__desc">{v.cantina}</p>
+              <li key={`${v.cantina} ${v.nome}`}>
+                <p className="vini__nome">{v.nome}</p>
+                <p className="vini__prezzo">€ {dopocena ? v.prezzoDopocena : v.prezzoCena}</p>
+                <p className="vini__cantina">{v.cantina}</p>
               </li>
             ))}
           </ul>

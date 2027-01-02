@@ -72,8 +72,11 @@ function oraDiServizio(now, fuso) {
 // un orario in sviluppo (src/useStatoMenu.js).
 export function statoMenu(now = new Date(), fuso = FUSO) {
   const { giorno, minuti } = oraDiServizio(now, fuso)
+  const evidenza = EVIDENZA.filter(({ da }) => minuti >= nelServizio(da)).at(-1).menu
   return {
-    evidenza: EVIDENZA.filter(({ da }) => minuti >= nelServizio(da)).at(-1).menu,
+    evidenza,
+    // Aspetto di /menu e /vini: come /food, e come /afterdinner dal dopocena
+    tema: evidenza === 'dopocena' ? 'notte' : 'giorno',
     apericenaVisibile: minuti < nelServizio(FINE_APERICENA[giorno] ?? FINE_APERICENA.altri),
     fasciaVini: minuti < nelServizio(VINI_DOPOCENA) ? 'cena' : 'dopocena',
     cocktailNotte:

@@ -15,7 +15,7 @@
 // così la sitemap non resta mai indietro.
 
 import { build } from 'vite'
-import { readFile, writeFile, mkdir, rm } from 'node:fs/promises'
+import { readdir, readFile, writeFile, mkdir, rm } from 'node:fs/promises'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import path from 'node:path'
 
@@ -51,7 +51,32 @@ await build({
 
 const { render } = await import(pathToFileURL(path.join(ssrOut, 'entry-server.js')).href)
 const template = await readFile(path.join(dist, 'index.html'), 'utf8')
-await writeFile(path.join(dist, 'spa.html'), template)
+
+// Script iniziale delle pagine da QR (src/avvio-qr.js), solo in spa.html
+const assets = await readdir(path.join(dist, 'assets'))
+const font = (name) => {
+  const file = assets.find((f) => f.startsWith(`${name}-`) && f.endsWith('.woff2'))
+  if (!file) throw new Error(`prerender: font ${name} non trovato`)
+  return `/assets/${file}`
+}
+const [avvio] = await build({
+  root,
+  configFile: false,
+  logLevel: 'warn',
+  publicDir: false,
+  define: {
+    __QR_FONTS__: JSON.stringify({
+      giorno: font('sacramento-latin-400-normal'),
+      notte: font('playfair-display-latin-400-normal'),
+    }),
+  },
+  build: {
+    write: false,
+    lib: { entry: 'src/avvio-qr.js', formats: ['iife'], name: 'avvioQr' },
+  },
+})
+const spa = template.replace('</title>', () => `</title>\n  <script>${avvio.output[0].code.trim()}</script>`)
+await writeFile(path.join(dist, 'spa.html'), spa)
 
 // HTML completo di una route: tag di Helmet al posto del <title> del template,
 // pagina renderizzata dentro #root

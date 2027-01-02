@@ -34,6 +34,7 @@ for (const [quando, giorno, ora, evidenza, apericenaVisibile, fasciaVini, cockta
   test(quando, () => {
     assert.deepEqual(statoMenu(roma(giorno, ora)), {
       evidenza,
+      tema: fasciaVini === 'dopocena' ? 'notte' : 'giorno',
       apericenaVisibile,
       fasciaVini,
       cocktailNotte,

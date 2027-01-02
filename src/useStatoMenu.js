@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { statoMenu } from './data/orari-menu'
 
 // Solo in sviluppo (npm run dev) si può simulare un'ora di Roma, ferma, con
@@ -15,28 +15,39 @@ const uguali = (a, b) => Object.keys(a).every((key) => a[key] === b[key])
 // Fascia corrente (src/data/orari-menu.js). Si aggiorna allo scoccare di ogni
 // minuto e quando il telefono o la scheda tornano attivi. Solo per pagine non
 // prerenderizzate: in build l'ora sarebbe quella della build.
-export function useStatoMenu() {
+// transizione(nuovo, applica), facoltativa: decide come passare al nuovo stato
+// (es. con una dissolvenza). Va definita fuori dal componente.
+export function useStatoMenu(transizione) {
   const [stato, setStato] = useState(adesso)
+  const ultimo = useRef(stato)
 
   useEffect(() => {
     let timer
+    let montato = true
     const aggiorna = () => {
       clearTimeout(timer)
       timer = setTimeout(aggiorna, 60_000 - (Date.now() % 60_000))
       const nuovo = adesso()
-      setStato((prima) => (uguali(prima, nuovo) ? prima : nuovo))
+      if (uguali(ultimo.current, nuovo)) return
+      ultimo.current = nuovo
+      const applica = () => {
+        if (montato && ultimo.current === nuovo) setStato(nuovo)
+      }
+      if (transizione) transizione(nuovo, applica)
+      else applica()
     }
     aggiorna()
     document.addEventListener('visibilitychange', aggiorna)
     window.addEventListener('pageshow', aggiorna)
     window.addEventListener('focus', aggiorna)
     return () => {
+      montato = false
       clearTimeout(timer)
       document.removeEventListener('visibilitychange', aggiorna)
       window.removeEventListener('pageshow', aggiorna)
       window.removeEventListener('focus', aggiorna)
     }
-  }, [])
+  }, [transizione])
 
   return stato
 }
