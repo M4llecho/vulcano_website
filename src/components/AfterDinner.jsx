@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { DRINK_MENU, MINIMUM_SPEND_NOTE } from '../data/drink-list'
+import { useStatoMenu } from '../useStatoMenu'
 import './AfterDinner.css'
 
 // Pagina raggiungibile solo via QR code: non linkarla da nessuna parte.
@@ -8,38 +9,6 @@ import './AfterDinner.css'
 
 const minimumSpendNote = MINIMUM_SPEND_NOTE
 const menu = DRINK_MENU
-
-// Fascia notturna: venerdì e sabato notte dalle 00:30 alle 03:00 (ora italiana),
-// cioè sabato e domenica mattina. In questa fascia la tab Cocktails mostra solo i classici.
-// Solo in sviluppo (npm run dev) si può forzare con ?notte=1 / ?notte=0;
-// in produzione conta esclusivamente l'orario.
-function isLateNight(now = new Date()) {
-  if (import.meta.env.DEV) {
-    const notte = new URLSearchParams(window.location.search).get('notte')
-    if (notte === '1') return true
-    if (notte === '0') return false
-  }
-  const parts = Object.fromEntries(
-    new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Europe/Rome',
-      weekday: 'short',
-      hour: '2-digit',
-      minute: '2-digit',
-      hourCycle: 'h23'
-    }).formatToParts(now).map((p) => [p.type, p.value])
-  )
-  const minutes = Number(parts.hour) * 60 + Number(parts.minute)
-  return (parts.weekday === 'Sat' || parts.weekday === 'Sun') && minutes >= 30 && minutes < 180
-}
-
-function useLateNight() {
-  const [lateNight, setLateNight] = useState(() => isLateNight())
-  useEffect(() => {
-    const id = setInterval(() => setLateNight(isLateNight()), 60 * 1000)
-    return () => clearInterval(id)
-  }, [])
-  return lateNight
-}
 
 function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -63,7 +32,8 @@ export default function AfterDinner() {
   const tabsRef = useRef([])
   const stripRef = useRef(null)
   const anchorRef = useRef(null)
-  const lateNight = useLateNight()
+  // Notti di venerdì e sabato: solo i classici (orari in src/data/orari-menu.js)
+  const { cocktailNotte: lateNight } = useStatoMenu()
 
   function selectTab(index, focus = false) {
     setActive(index)

@@ -6,11 +6,16 @@ import Food from './components/Food'
 import BookingInfo from './components/BookingInfo'
 import Events from './components/Events'
 import AfterDinner from './components/AfterDinner'
+import MenuHub from './components/MenuHub'
+import Apericena from './components/Apericena'
+import WineList from './components/WineList'
 import Privacy from './components/Privacy'
 import NotFound from './components/NotFound'
 import SiteHeader from './components/SiteHeader'
 import SiteFooter from './components/SiteFooter'
 import CookieBanner from './components/CookieBanner'
+import MenuBackLink from './components/MenuBackLink'
+import { isQrPage } from './qr-pages'
 import './App.css'
 
 // Come nel vecchio sito: a ogni cambio pagina si torna in cima, e il resto
@@ -33,10 +38,10 @@ function ScrollToTop() {
   return null
 }
 
-// /afterdinner è il menu da QR: tiene il suo header, niente navigazione del sito.
+// Le pagine da QR (src/qr-pages.js) hanno il loro header, niente navigazione del sito.
 function Header() {
   const { pathname } = useLocation()
-  return pathname === '/afterdinner' ? null : <SiteHeader />
+  return isQrPage(pathname) ? null : <SiteHeader />
 }
 
 // Tutto il sito senza il router: nel browser lo avvolge BrowserRouter
@@ -46,6 +51,7 @@ export function AppRoutes() {
     <>
       <ScrollToTop />
       <Header />
+      <MenuBackLink />
       <main className="app">
         <Routes>
           <Route path="/" element={<Home />} />
@@ -55,6 +61,9 @@ export function AppRoutes() {
           <Route path="/events" element={<Events />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/afterdinner" element={<AfterDinner />} />
+          <Route path="/menu" element={<MenuHub />} />
+          <Route path="/apericena" element={<Apericena />} />
+          <Route path="/vini" element={<WineList />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

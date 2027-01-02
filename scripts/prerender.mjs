@@ -7,7 +7,8 @@
 // SSR di src/entry-server.jsx in una cartella temporanea e scrive
 //   dist/index.html, dist/<route>/index.html
 // Il template originale (#root vuoto) resta in dist/spa.html: serve alle
-// route non prerenderizzate (/afterdinner), vedi la rewrite in vercel.json.
+// pagine da QR, non prerenderizzate (/menu, /apericena, /vini, /afterdinner):
+// vedi le rewrite in vercel.json.
 // La pagina 404 (route *) diventa dist/404.html: Vercel la serve con stato
 // 404 a ogni URL che non corrisponde a un file.
 // Scrive anche dist/sitemap.xml con le stesse route e la data della build,
@@ -24,7 +25,7 @@ const ssrOut = path.join(root, 'node_modules/.prerender')
 
 const SITE_URL = 'https://www.vulcanopontemilvio.com'
 
-// Route prerenderizzate. /afterdinner (menu da QR) resta fuori; /privacy è
+// Route prerenderizzate. Le pagine da QR restano fuori; /privacy è
 // una pagina di servizio: prerenderizzata ma non in sitemap.
 const ROUTES = [
   { path: '/', priority: '1.0', changefreq: 'weekly' },

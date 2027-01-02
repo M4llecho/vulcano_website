@@ -23,7 +23,7 @@ export const DRINK_MENU = [
         ]
       }
     ],
-    // Mostrati al posto di "groups" nella fascia notturna (vedi isLateNight)
+    // Mostrati al posto di "groups" nella fascia notturna (orari in orari-menu.js)
     lateNightGroups: [
       {
         items: [

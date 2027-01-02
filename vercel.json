@@ -1,10 +1,20 @@
 {
   "rewrites": [
-    { "source": "/afterdinner", "destination": "/spa.html" }
+    { "source": "/afterdinner", "destination": "/spa.html" },
+    { "source": "/menu", "destination": "/spa.html" },
+    { "source": "/menu/", "destination": "/spa.html" },
+    { "source": "/apericena", "destination": "/spa.html" },
+    { "source": "/apericena/", "destination": "/spa.html" },
+    { "source": "/vini", "destination": "/spa.html" },
+    { "source": "/vini/", "destination": "/spa.html" }
   ],
   "headers": [
     {
       "source": "/afterdinner",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/(menu|apericena|vini)/?",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ]

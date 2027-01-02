@@ -29,7 +29,7 @@ const app = (
 )
 
 // Le pagine pubbliche arrivano già renderizzate in build (scripts/prerender.mjs):
-// lì React si aggancia all'HTML esistente. In dev e su /afterdinner #root è vuoto.
+// lì React si aggancia all'HTML esistente. In dev e sulle pagine da QR #root è vuoto.
 if (root.hasChildNodes()) {
   ReactDOM.hydrateRoot(root, app)
 } else {

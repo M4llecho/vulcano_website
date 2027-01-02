@@ -14,6 +14,8 @@ export const analyticsEnabled = Boolean(GA_MEASUREMENT_ID && PRIVACY_URL) && !im
 
 const umamiEnabled = Boolean(UMAMI_WEBSITE_ID) && !import.meta.env.DEV
 let umamiLoaded = false
+// Eventi arrivati prima che lo script sia pronto: partono al suo caricamento
+const umamiQueue = []
 
 // Umami non usa cookie né salva l'IP: parte subito, senza consenso. Conta da
 // solo i cambi di pagina della SPA (history API).
@@ -24,6 +26,10 @@ export function loadUmami() {
   script.defer = true
   script.src = UMAMI_SCRIPT_URL
   script.dataset.websiteId = UMAMI_WEBSITE_ID
+  script.onload = () => {
+    umamiQueue.forEach(([name, params]) => window.umami?.track(name, params))
+    umamiQueue.length = 0
+  }
   document.head.appendChild(script)
 }
 
@@ -115,8 +121,10 @@ export function trackPageView() {
   })
 }
 
-// Click sulle CTA: sempre a Umami (anonimo), a GA solo con consenso.
+// Click ed eventi: sempre a Umami (anonimo), a GA solo con consenso.
 export function track(name, params = {}) {
-  window.umami?.track(name, params)
+  if (window.umami) window.umami.track(name, params)
+  else if (umamiEnabled) umamiQueue.push([name, params])
+  initAnalytics() // su una pagina appena aperta GA può non essere ancora partito
   if (active()) gtag('event', name, params)
 }

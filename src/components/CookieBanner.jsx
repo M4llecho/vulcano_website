@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { PRIVACY_URL } from '../data/site'
+import { isQrPage } from '../qr-pages'
 import {
   analyticsEnabled,
   initAnalytics,
@@ -15,7 +16,7 @@ import './CookieBanner.css'
 // Avvio di Umami (senza consenso), banner cookie e page view di GA.
 // Compare alla prima visita (nessuna scelta salvata) e quando si clicca
 // "Preferenze cookie" nel footer. Rifiuta e Accetta hanno lo stesso peso.
-// Non su /afterdinner (menu da QR al tavolo). Si decide solo nel browser,
+// Non sulle pagine da QR al tavolo (src/qr-pages.js). Si decide solo nel browser,
 // mai nel prerender: l'HTML statico non lo contiene.
 export default function CookieBanner() {
   const { pathname } = useLocation()
@@ -37,7 +38,7 @@ export default function CookieBanner() {
     return () => cancelAnimationFrame(id)
   }, [pathname])
 
-  if (!open || pathname === '/afterdinner') return null
+  if (!open || isQrPage(pathname)) return null
 
   const choose = (granted) => {
     setConsent(granted)
