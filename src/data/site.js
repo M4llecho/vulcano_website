@@ -15,6 +15,8 @@ export const PRIVACY_URL = '/privacy'
 // si copiano dalla dashboard di Umami. Con l'ID a null Umami è spento.
 export const UMAMI_WEBSITE_ID = '62cbeec2-d44c-4c4b-837b-5b54604b2f31'
 export const UMAMI_SCRIPT_URL = 'https://cloud.umami.is/script.js'
+// Umami conta solo questi domini: fuori anteprime Vercel e localhost
+export const UMAMI_DOMAINS = ['www.vulcanopontemilvio.com', 'vulcanopontemilvio.com']
 
 export const ADDRESS = {
   street: 'Via Flaminia, 479',

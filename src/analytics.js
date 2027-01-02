@@ -5,7 +5,13 @@
 // nessuna richiesta verso Google e non viene scritto nessun cookie.
 // La scelta resta in localStorage; si cambia da "Preferenze cookie" nel footer.
 
-import { GA_MEASUREMENT_ID, PRIVACY_URL, UMAMI_WEBSITE_ID, UMAMI_SCRIPT_URL } from './data/site'
+import {
+  GA_MEASUREMENT_ID,
+  PRIVACY_URL,
+  UMAMI_DOMAINS,
+  UMAMI_SCRIPT_URL,
+  UMAMI_WEBSITE_ID,
+} from './data/site'
 
 const STORAGE_KEY = 'vulcano-cookie-consent' // 'granted' | 'denied'
 export const OPEN_PREFERENCES_EVENT = 'vulcano:cookie-preferences'
@@ -14,7 +20,8 @@ export const analyticsEnabled = Boolean(GA_MEASUREMENT_ID && PRIVACY_URL) && !im
 
 const umamiEnabled = Boolean(UMAMI_WEBSITE_ID) && !import.meta.env.DEV
 let umamiLoaded = false
-// Eventi arrivati prima che lo script sia pronto: partono al suo caricamento
+// Eventi arrivati prima che lo script sia pronto: partono al suo caricamento.
+// Solo per Umami: gli eventi senza consenso non vanno mai a GA, nemmeno dopo.
 const umamiQueue = []
 
 // Umami non usa cookie né salva l'IP: parte subito, senza consenso. Conta da
@@ -26,6 +33,7 @@ export function loadUmami() {
   script.defer = true
   script.src = UMAMI_SCRIPT_URL
   script.dataset.websiteId = UMAMI_WEBSITE_ID
+  script.dataset.domains = UMAMI_DOMAINS.join(',')
   script.onload = () => {
     umamiQueue.forEach(([name, params]) => window.umami?.track(name, params))
     umamiQueue.length = 0

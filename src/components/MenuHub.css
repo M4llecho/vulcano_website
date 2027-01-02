@@ -116,6 +116,12 @@
   line-height: 1.5;
 }
 
+.apericena__note {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--color-ash-light);
+}
+
 /* Link "Tutti i menù" su /food e /afterdinner, solo arrivando dalla hub */
 .menu-back {
   padding: 4px 16px;

@@ -23,6 +23,7 @@ export default function Apericena() {
             <li key={item}>{item}</li>
           ))}
         </ul>
+        <p className="apericena__note">Per allergie e intolleranze chiedi al nostro staff.</p>
       </div>
     </QrPage>
   )
